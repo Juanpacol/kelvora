@@ -9,8 +9,8 @@ use axum::{
     http::{Request, header::CONTENT_TYPE},
     response::Response,
 };
-use billhound_api::{AppState, Login};
-use billhound_fakes::{FakeRepository, FakeStorage};
+use kelvora_api::{AppState, Login};
+use kelvora_fakes::{FakeRepository, FakeStorage};
 use serde::de::DeserializeOwned;
 use tower::ServiceExt;
 
@@ -24,7 +24,7 @@ pub fn app_with(login: Login) -> Router {
         repository: Arc::new(FakeRepository::with_samples()),
         storage: Arc::new(FakeStorage::default()),
     };
-    billhound_api::router(state, login)
+    kelvora_api::router(state, login)
 }
 
 pub async fn send_to(app: &Router, method: &str, path: &str, body: &str) -> Response {

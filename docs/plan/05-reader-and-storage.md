@@ -66,7 +66,7 @@ Another ignored test uploads and reads back a PDF through the signed links on a 
 
 ```
 cd app/backend
-cargo test -p billhound-muse-spark -p billhound-s3
-cargo test -p billhound-muse-spark -- --ignored
-cargo test -p billhound-s3 -- --ignored
+cargo test -p kelvora-muse-spark -p kelvora-s3
+cargo test -p kelvora-muse-spark -- --ignored
+cargo test -p kelvora-s3 -- --ignored
 ```

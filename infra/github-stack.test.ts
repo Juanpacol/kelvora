@@ -4,7 +4,7 @@ import { App } from "aws-cdk-lib";
 import { Template } from "aws-cdk-lib/assertions";
 import { GithubStack } from "./github-stack.ts";
 
-const template = Template.fromStack(new GithubStack(new App(), "BillhoundGithub", {}));
+const template = Template.fromStack(new GithubStack(new App(), "KelvoraGithub", {}));
 
 function trustOf(roleName: string) {
   const [role] = Object.values(template.findResources("AWS::IAM::Role", { Properties: { RoleName: roleName } }));
@@ -22,7 +22,7 @@ const trustFor = (subject: string) => ({
 });
 
 test("only the main branch can use the deploy role", () => {
-  assert.deepEqual(trustOf("billhound-github-deploy"), trustFor("ref:refs/heads/main"));
+  assert.deepEqual(trustOf("kelvora-github-deploy"), trustFor("ref:refs/heads/main"));
 });
 
 test("the deploy role can only deploy, connect to the database and publish the web app", () => {
@@ -40,7 +40,7 @@ test("the deploy role can only deploy, connect to the database and publish the w
 });
 
 test("pull requests can only read stack templates", () => {
-  assert.deepEqual(trustOf("billhound-github-diff"), trustFor("pull_request"));
+  assert.deepEqual(trustOf("kelvora-github-diff"), trustFor("pull_request"));
   const policies = Object.entries(template.findResources("AWS::IAM::Policy"));
   const diff = policies.find(([id]) => id.startsWith("DiffRole"));
   assert.ok(diff);

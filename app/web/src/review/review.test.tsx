@@ -22,7 +22,7 @@ async function write(label: string, text: string) {
   await userEvent.type(screen.getByLabelText(label), text);
 }
 
-beforeEach(() => localStorage.setItem("billhound-language", "en"));
+beforeEach(() => localStorage.setItem("kelvora-language", "en"));
 afterEach(() => {
   cleanup();
   location.hash = "";

@@ -1,11 +1,11 @@
 //! Invented invoices for local work, one or more in every status.
 
-use billhound_domain::{
+use chrono::{DateTime, Duration, NaiveDate, Utc};
+use kelvora_domain::{
     AnalysisInfo, BankAccount, Currency, Decision, DuplicateReason, FailureReason, Flag,
     FraudLimits, Invoice, InvoiceData, InvoiceId, InvoiceNumber, InvoiceStatus, Money, Outcome,
     ReadInfo, SupplierTaxId,
 };
-use chrono::{DateTime, Duration, NaiveDate, Utc};
 use uuid::Uuid;
 
 const OLD_ACCOUNT: &str = "ES00 1111 2222 3333 4444";

@@ -4,7 +4,7 @@
 # with --outputs-file.
 set -euo pipefail
 
-outputs=$(jq -e .Billhound "$1")
+outputs=$(jq -e .Kelvora "$1")
 output() { jq -er ".$1" <<<"$outputs"; }
 
 app=$(output WebAppId)

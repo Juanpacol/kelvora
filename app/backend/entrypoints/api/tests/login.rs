@@ -1,9 +1,9 @@
 mod common;
 
 use axum::http::StatusCode;
-use billhound_api::Login;
-use billhound_contracts::{ErrorBody, ErrorCode};
 use common::{app_with, json, send_to};
+use kelvora_api::Login;
+use kelvora_contracts::{ErrorBody, ErrorCode};
 
 #[tokio::test]
 async fn every_route_needs_a_login() {

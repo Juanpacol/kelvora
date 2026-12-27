@@ -4,10 +4,10 @@
 use std::sync::Arc;
 
 use aws_lambda_events::sqs::SqsEvent;
-use billhound_application::{AppError, ports::InvoiceRepository, process_invoice::ProcessInvoice};
-use billhound_domain::{ExtractedInvoice, Invoice, InvoiceId, InvoiceStatus};
-use billhound_fakes::{FakeReader, FakeRepository, FakeStorage};
 use chrono::Utc;
+use kelvora_application::{AppError, ports::InvoiceRepository, process_invoice::ProcessInvoice};
+use kelvora_domain::{ExtractedInvoice, Invoice, InvoiceId, InvoiceStatus};
+use kelvora_fakes::{FakeReader, FakeRepository, FakeStorage};
 use serde_json::{Value, json};
 
 pub struct Setup {

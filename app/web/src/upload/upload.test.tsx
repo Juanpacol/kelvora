@@ -10,7 +10,7 @@ import { LanguageProvider } from "../texts/language.tsx";
 const MEGABYTE = 1024 * 1024;
 
 beforeEach(() => {
-  localStorage.setItem("billhound-language", "en");
+  localStorage.setItem("kelvora-language", "en");
   // jsdom does not have these two.
   URL.createObjectURL = vi.fn(() => "blob:preview");
   URL.revokeObjectURL = vi.fn();

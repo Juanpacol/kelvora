@@ -9,8 +9,8 @@ use aws_sdk_s3::{
     error::{ProvideErrorMetadata, SdkError},
     presigning::PresigningConfig,
 };
-use billhound_application::{AppError, ports::InvoiceStorage};
-use billhound_domain::InvoiceId;
+use kelvora_application::{AppError, ports::InvoiceStorage};
+use kelvora_domain::InvoiceId;
 
 const LINK_DURATION: Duration = Duration::from_secs(5 * 60);
 const MAX_PDF_BYTES: i64 = 10 * 1024 * 1024;

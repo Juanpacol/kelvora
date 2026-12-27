@@ -16,7 +16,7 @@ You need AWS access to create a small test cluster. It is separate from the clus
 
 Gives others
 
-DsqlRepository::connect(endpoint) for blocks 2 and 3. The billhound-dsql migrate binary for block 7, which runs it on each deploy.
+DsqlRepository::connect(endpoint) for blocks 2 and 3. The kelvora-dsql migrate binary for block 7, which runs it on each deploy.
 
 What we know about DSQL
 
@@ -74,10 +74,10 @@ Done when
 
 check_repository passes on a real DSQL cluster, and so does a test where two invoices from one new supplier are saved at the same time. One is saved and the other gets Conflict.
 
-The migrate command can run twice in a row without errors. The tests run it first. They write rows, so never use the address of the Billhound cluster. Tests that need the cluster are ignored by default, so other people can run the workspace tests without AWS.
+The migrate command can run twice in a row without errors. The tests run it first. They write rows, so never use the address of the Kelvora cluster. Tests that need the cluster are ignored by default, so other people can run the workspace tests without AWS.
 
 ```
 cd app/backend
 export DSQL_TEST_ENDPOINT=<your test cluster>
-cargo test -p billhound-dsql -- --ignored --test-threads=1
+cargo test -p kelvora-dsql -- --ignored --test-threads=1
 ```

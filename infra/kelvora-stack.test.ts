@@ -6,10 +6,10 @@ import { test } from "node:test";
 import { App } from "aws-cdk-lib";
 import { Match, Template } from "aws-cdk-lib/assertions";
 import { Code } from "aws-cdk-lib/aws-lambda";
-import { BillhoundStack, webHeaders } from "./billhound-stack.ts";
+import { KelvoraStack, webHeaders } from "./kelvora-stack.ts";
 
 // An empty folder in place of the real code, so the tests need no build.
-const apiCode = Code.fromAsset(mkdtempSync(join(tmpdir(), "billhound-")));
+const apiCode = Code.fromAsset(mkdtempSync(join(tmpdir(), "kelvora-")));
 const webUrl = (end = "") => ({
   "Fn::Join": [
     "",
@@ -22,7 +22,7 @@ const webUrl = (end = "") => ({
     ],
   ],
 });
-const template = Template.fromStack(new BillhoundStack(new App(), "Billhound", { apiCode }));
+const template = Template.fromStack(new KelvoraStack(new App(), "Kelvora", { apiCode }));
 
 test("the invoice bucket is private", () => {
   template.hasResourceProperties("AWS::S3::Bucket", {

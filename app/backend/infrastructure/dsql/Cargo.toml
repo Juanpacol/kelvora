@@ -1,5 +1,5 @@
 [package]
-name = "billhound-dsql"
+name = "kelvora-dsql"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -7,12 +7,12 @@ publish.workspace = true
 [dependencies]
 async-trait = "0.1.92"
 aurora-dsql-sqlx-connector = { version = "0.2.3", features = ["pool"] }
-billhound-application.workspace = true
-billhound-domain.workspace = true
+kelvora-application.workspace = true
+kelvora-domain.workspace = true
 sqlx = { version = "0.9.1", default-features = false, features = ["chrono", "macros", "migrate", "postgres", "runtime-tokio", "uuid"] }
 tokio = { version = "1.55.0", features = ["macros", "rt", "sync"] }
 uuid = "1.30.0"
 
 [dev-dependencies]
-billhound-fakes.workspace = true
+kelvora-fakes.workspace = true
 chrono = { version = "0.4.46", default-features = false, features = ["clock"] }

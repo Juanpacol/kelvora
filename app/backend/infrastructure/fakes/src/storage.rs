@@ -1,8 +1,8 @@
 use std::{collections::HashMap, sync::Mutex};
 
 use async_trait::async_trait;
-use billhound_application::{AppError, ports::InvoiceStorage};
-use billhound_domain::InvoiceId;
+use kelvora_application::{AppError, ports::InvoiceStorage};
+use kelvora_domain::InvoiceId;
 
 /// Keeps files in memory. Its links lead nowhere.
 #[derive(Default)]

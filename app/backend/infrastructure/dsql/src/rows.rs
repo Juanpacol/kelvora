@@ -2,7 +2,7 @@
 
 use std::error::Error;
 
-use billhound_domain::{
+use kelvora_domain::{
     AnalysisInfo, BankAccount, Correction, Currency, Decision, DuplicateReason, FailureReason,
     Flag, FraudLimits, Invoice, InvoiceData, InvoiceId, InvoiceNumber, InvoiceStatus, Money,
     Outcome, PastInvoice, ReadInfo, SupplierTaxId,

@@ -1,7 +1,7 @@
 //! What the use cases need from outside. The infrastructure implements it.
 
 use async_trait::async_trait;
-use billhound_domain::{
+use kelvora_domain::{
     AnalysisInfo, Correction, Decision, ExtractedInvoice, FailureReason, Flag, FraudLimits,
     Invoice, InvoiceData, InvoiceId, InvoiceStatus, ReadInfo, SupplierHistory, SupplierTaxId,
 };

@@ -2,13 +2,13 @@ mod common;
 
 use std::sync::Arc;
 
-use billhound_application::{AppError, ports::InvoiceRepository, process_invoice::ProcessInvoice};
-use billhound_domain::{
-    ExtractedInvoice, FailureReason, FraudLimits, Invoice, InvoiceId, InvoiceStatus,
-};
-use billhound_fakes::{FakeReader, FakeStorage};
 use chrono::Utc;
 use common::{BusyRepository, duplicate_of, extracted};
+use kelvora_application::{AppError, ports::InvoiceRepository, process_invoice::ProcessInvoice};
+use kelvora_domain::{
+    ExtractedInvoice, FailureReason, FraudLimits, Invoice, InvoiceId, InvoiceStatus,
+};
+use kelvora_fakes::{FakeReader, FakeStorage};
 
 struct Setup {
     repository: Arc<BusyRepository>,

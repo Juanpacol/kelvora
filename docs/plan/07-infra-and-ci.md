@@ -32,7 +32,7 @@ GitHub Actions gets short-lived AWS access through OIDC, with no stored keys. Th
 
 Every pull request runs the infra tests and shows the CDK diff in the run summary. It uses a second role that can only read our stack templates. Read the diff before merging.
 
-Both roles live in their own stack, BillhoundGithub. GitHub never deploys that stack. A person with admin access runs npx cdk deploy BillhoundGithub when it changes.
+Both roles live in their own stack, KelvoraGithub. GitHub never deploys that stack. A person with admin access runs npx cdk deploy KelvoraGithub when it changes.
 
 AB#255: Add invoice storage and queue
 
@@ -90,7 +90,7 @@ Deploy the stack first, then run the migrate binary from block 4. If the migrati
 
 The new code runs for a moment before its migration, and longer if the migration fails. So merge a migration first, and the code that needs it in a later pull request. The code already running must also work after the migration.
 
-The deploy role needs permission to connect to the database. That role is in BillhoundGithub, so an administrator deploys that stack before this change is merged.
+The deploy role needs permission to connect to the database. That role is in KelvoraGithub, so an administrator deploys that stack before this change is merged.
 
 AB#261: Publish the web app with Amplify
 
@@ -98,7 +98,7 @@ Create the Amplify app in the stack, without a connection to GitHub. After each 
 
 Allow the web address in S3, the API and Cognito. Send security headers, so the browser runs only the code of the app.
 
-The deploy role needs permission to upload to Amplify. That role is in BillhoundGithub, so an administrator deploys that stack before this change is merged.
+The deploy role needs permission to upload to Amplify. That role is in KelvoraGithub, so an administrator deploys that stack before this change is merged.
 
 Then test the published app by hand. Log in, upload a normal invoice, one with a flag and a file that is not an invoice, and record a decision.
 
@@ -124,7 +124,7 @@ AB#269: Test the backend and check the domain dependencies in CI
 
 Run formatting, clippy and tests for the backend on every pull request. Tests that need AWS stay out of CI.
 
-A script lists the libraries that billhound-domain uses, with cargo tree. It fails if it finds anything outside a short allowed list: chrono, uuid and thiserror.
+A script lists the libraries that kelvora-domain uses, with cargo tree. It fails if it finds anything outside a short allowed list: chrono, uuid and thiserror.
 
 An allowed list is safer than a blocked list, because a new AWS, SQL or HTTP library fails without anyone having to name it.
 

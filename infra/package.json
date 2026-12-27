@@ -1,12 +1,12 @@
 {
-  "name": "billhound-infra",
+  "name": "kelvora-infra",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "build": "cd ../app/backend && cargo lambda build --release --locked --arm64 --output-format zip -p billhound-api --bin billhound-api",
+    "build": "cd ../app/backend && cargo lambda build --release --locked --arm64 --output-format zip -p kelvora-api --bin kelvora-api",
     "test": "tsc && node --test"
   },
   "dependencies": {

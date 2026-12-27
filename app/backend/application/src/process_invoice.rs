@@ -1,6 +1,6 @@
 use std::{sync::Arc, time::Instant};
 
-use billhound_domain::{
+use kelvora_domain::{
     AnalysisInfo, FailureReason, FraudLimits, InvoiceData, InvoiceId, InvoiceStatus,
     fraud::check_fraud,
 };

@@ -6,15 +6,15 @@ use axum::{
     },
     http::StatusCode,
 };
-use billhound_application::{
+use kelvora_application::{
     correct_invoice::CorrectInvoice, create_invoice::CreateInvoice, decide_invoice::DecideInvoice,
     get_invoice::GetInvoice, list_invoices::ListInvoices,
 };
-use billhound_contracts::{
+use kelvora_contracts::{
     CorrectionRequest, CreateInvoiceRequest, CreateInvoiceResponse, DecisionRequest, ErrorBody,
     InvoiceDetail, InvoiceList, InvoiceStatusDto,
 };
-use billhound_domain::InvoiceId;
+use kelvora_domain::InvoiceId;
 use serde::Deserialize;
 use uuid::Uuid;
 

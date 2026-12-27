@@ -1,8 +1,8 @@
 mod common;
 
 use axum::http::StatusCode;
-use billhound_contracts::{ErrorBody, ErrorCode};
 use common::{json, send};
+use kelvora_contracts::{ErrorBody, ErrorCode};
 
 #[tokio::test]
 async fn unknown_routes_answer_not_found() {
@@ -15,8 +15,8 @@ async fn unknown_routes_answer_not_found() {
 fn openapi_file_matches_the_code() {
     let file = include_str!("../../../contracts/openapi.json");
     assert!(
-        file == billhound_api::openapi_json(),
+        file == kelvora_api::openapi_json(),
         "contracts/openapi.json is out of date. Run: \
-         cargo run -p billhound-api --bin openapi > contracts/openapi.json"
+         cargo run -p kelvora-api --bin openapi > contracts/openapi.json"
     );
 }
