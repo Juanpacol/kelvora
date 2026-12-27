@@ -17,7 +17,7 @@ function trustOf(roleName: string) {
 const trustFor = (subject: string) => ({
   StringEquals: {
     "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-    "token.actions.githubusercontent.com:sub": `repo:Juanpacol@121896353/-Billhound@1507724186:${subject}`,
+    "token.actions.githubusercontent.com:sub": `repo:Juanpacol@121896353/kelvora@1514275434:${subject}`,
   },
 });
 

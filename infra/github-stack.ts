@@ -4,7 +4,7 @@ import type { Construct } from "constructs";
 
 const HOST = "token.actions.githubusercontent.com";
 // GitHub adds the owner and repository ids, so a new repository with the same name gets no access.
-const REPOSITORY = "repo:Juanpacol@121896353/-Billhound@1507724186";
+const REPOSITORY = "repo:Juanpacol@121896353/kelvora@1514275434";
 
 /** Lets GitHub Actions use AWS without stored keys. A person deploys it, never GitHub. */
 export class GithubStack extends Stack {
