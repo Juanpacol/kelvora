@@ -18,13 +18,15 @@ Do not over-engineer documents. Keep each paragraph under 300 characters and eac
 
 Branches and commits
 
-While the project is experimental, an Azure Boards user story is optional. A branch without one looks like add-invoice-upload, and its title like "Add invoice upload".
+An Azure Boards user story is optional. A branch without one looks like add-invoice-upload, and its title like "Add invoice upload".
 
 With a user story, the branch looks like AB-12-add-invoice-upload. Commit messages and the pull request title start with the same number, like "AB#12: Add invoice upload".
 
-Commit messages and pull request titles must be clear and direct. Name the exact feature or fix, not something vague like "Update files" or "Changes".
+Commit messages and pull request titles must be clear and direct. Start with a capital letter and do not end with a period. Name the exact feature or fix, not something vague like "Update files" or "Changes".
 
-Every pull request description follows .github/pull_request_template.md. If the branch has a user story, merging the pull request closes it through GitHub Actions.
+Every pull request description follows .github/pull_request_template.md, with its three sections filled in. Without a user story, the Ticket section says None. If the branch has a user story, merging the pull request closes it through GitHub Actions.
+
+The hooks check these names on your computer. The conventions check repeats it on GitHub and only warns.
 
 Never commit or push to main. All changes go through a pull request, merged with rebase and merge only. Update a branch by rebasing on main. GitHub deletes the branch after the merge. Never skip the hooks and never invent a ticket number.
 
