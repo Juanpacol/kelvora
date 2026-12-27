@@ -9,7 +9,7 @@ import { createManager, createSession, logOut } from "./session.ts";
 
 const settings = { authority: "https://pool.test", clientId: "client-1", domain: "https://login.test" };
 
-beforeEach(() => localStorage.setItem("billhound-language", "es"));
+beforeEach(() => localStorage.setItem("kelvora-language", "es"));
 afterEach(() => {
   cleanup();
   sessionStorage.clear();

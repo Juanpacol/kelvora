@@ -25,7 +25,7 @@ export class GithubStack extends Stack {
 
     // Only main can deploy. The CDK bootstrap roles hold the real permissions.
     const deployRole = new Role(this, "DeployRole", {
-      roleName: "billhound-github-deploy",
+      roleName: "kelvora-github-deploy",
       assumedBy: trust("ref:refs/heads/main"),
     });
     deployRole.addToPolicy(
@@ -58,13 +58,13 @@ export class GithubStack extends Stack {
 
     // Pull requests can only read the templates of our stacks, to show the diff.
     new Role(this, "DiffRole", {
-      roleName: "billhound-github-diff",
+      roleName: "kelvora-github-diff",
       assumedBy: trust("pull_request"),
     }).addToPolicy(
       new PolicyStatement({
         effect: Effect.ALLOW,
         actions: ["cloudformation:DescribeStacks", "cloudformation:GetTemplate"],
-        resources: ["Billhound", "BillhoundGithub"].map(
+        resources: ["Kelvora", "KelvoraGithub"].map(
           (name) => `arn:aws:cloudformation:${this.region}:${this.account}:stack/${name}/*`,
         ),
       }),

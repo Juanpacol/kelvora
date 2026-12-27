@@ -4,7 +4,7 @@
 allowed="chrono thiserror uuid"
 
 cd "$(dirname "$0")/../app/backend" || exit 1
-tree=$(cargo tree --locked -p billhound-domain --depth 1 --prefix none --target all) || exit 1
+tree=$(cargo tree --locked -p kelvora-domain --depth 1 --prefix none --target all) || exit 1
 
 status=0
 for name in $(printf '%s\n' "$tree" | awk 'NR > 1 && $2 ~ /^v/ {print $1}'); do

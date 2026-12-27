@@ -1,6 +1,6 @@
 Delete Kelvora from AWS
 
-This guide deletes the whole project, called Billhound in AWS, and stops its charges. It cannot be undone. You lose the invoices, the decisions, the users and the public address of the web app. The code stays on GitHub.
+This guide deletes the whole project from AWS and stops its charges. It cannot be undone. You lose the invoices, the decisions, the users and the public address of the web app. The code stays on GitHub.
 
 You need the AWS CLI with an administrator login, and the GitHub CLI. Run all the steps in the same terminal, in this order, because later steps use names that the first one saves.
 
@@ -9,7 +9,7 @@ You need the AWS CLI with an administrator login, and the GitHub CLI. Run all th
 ```
 export AWS_REGION=us-east-1
 aws sts get-caller-identity
-id() { aws cloudformation describe-stack-resources --stack-name Billhound --query "StackResources[?ResourceType=='$1'].PhysicalResourceId" --output text; }
+id() { aws cloudformation describe-stack-resources --stack-name Kelvora --query "StackResources[?ResourceType=='$1'].PhysicalResourceId" --output text; }
 BUCKET=$(id AWS::S3::Bucket)
 USERS=$(id AWS::Cognito::UserPool)
 DATABASE=$(id AWS::DSQL::Cluster)
@@ -33,8 +33,8 @@ The database is protected from deletion, so turn that off first. The wait comman
 ```
 aws dsql update-cluster --identifier "$DATABASE" --no-deletion-protection-enabled
 aws dsql wait cluster-active --identifier "$DATABASE"
-aws cloudformation delete-stack --stack-name Billhound
-aws cloudformation wait stack-delete-complete --stack-name Billhound
+aws cloudformation delete-stack --stack-name Kelvora
+aws cloudformation wait stack-delete-complete --stack-name Kelvora
 ```
 
 If the wait fails, open the stack in the CloudFormation console. The Events tab says what could not be deleted. Fix that and run the last two commands again.
@@ -46,7 +46,7 @@ The stack leaves the PDFs and the users on purpose, so nobody loses them by acci
 ```
 aws s3 rb "s3://$BUCKET" --force
 aws cognito-idp delete-user-pool --user-pool-id "$USERS"
-aws logs describe-log-groups --log-group-name-prefix /aws/lambda/Billhound- --query 'logGroups[].logGroupName' --output text
+aws logs describe-log-groups --log-group-name-prefix /aws/lambda/Kelvora- --query 'logGroups[].logGroupName' --output text
 ```
 
 The last command shows the name of each log group. Delete each one with this command.
@@ -58,8 +58,8 @@ aws logs delete-log-group --log-group-name NAME
 5. Delete the access of GitHub
 
 ```
-aws cloudformation delete-stack --stack-name BillhoundGithub
-aws cloudformation wait stack-delete-complete --stack-name BillhoundGithub
+aws cloudformation delete-stack --stack-name KelvoraGithub
+aws cloudformation wait stack-delete-complete --stack-name KelvoraGithub
 ```
 
 6. Delete the CDK tools
@@ -76,7 +76,7 @@ If the bucket is still in the list, delete it in the S3 console.
 
 7. Check that nothing is left
 
-Each command must show nothing about Billhound.
+Each command must show nothing about Kelvora.
 
 ```
 aws cloudformation describe-stacks --query 'Stacks[].StackName'

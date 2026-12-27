@@ -8,7 +8,7 @@ mod routes;
 use std::sync::Arc;
 
 use axum::{Router, middleware::from_fn_with_state};
-use billhound_application::{
+use kelvora_application::{
     AppError,
     ports::{InvoiceRepository, InvoiceStorage},
 };

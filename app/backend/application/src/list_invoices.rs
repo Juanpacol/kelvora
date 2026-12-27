@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use billhound_domain::{Invoice, InvoiceStatus};
+use kelvora_domain::{Invoice, InvoiceStatus};
 
 use crate::{AppError, ports::InvoiceRepository};
 

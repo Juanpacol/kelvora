@@ -76,7 +76,7 @@ Frozen message and settings
 
 The queue message is the standard S3 event. The object key is invoices/INVOICE_ID.pdf.
 
-The backend settings are BILLHOUND_FAKES, DSQL_ENDPOINT, INVOICE_BUCKET and MUSE_SPARK_KEY_PARAM. The last one is the name of the SSM parameter, not the key.
+The backend settings are KELVORA_FAKES, DSQL_ENDPOINT, INVOICE_BUCKET and MUSE_SPARK_KEY_PARAM. The last one is the name of the SSM parameter, not the key.
 
 The adapters are DsqlRepository::connect(endpoint), S3Storage::connect(bucket) and MuseSparkReader::connect(key_param). Stubs return Unavailable until their owners fill them in.
 
@@ -84,7 +84,7 @@ Steps
 
 AB#265: Add backend workspace and crate stubs
 
-Create the Cargo workspace and all crates: domain, application, contracts, fakes, dsql, s3, muse_spark, api and worker. Name them with the billhound prefix, like billhound-domain. Add an empty file for each path the README gives to blocks 2 and 3.
+Create the Cargo workspace and all crates: domain, application, contracts, fakes, dsql, s3, muse_spark, api and worker. Name them with the kelvora prefix, like kelvora-domain. Add an empty file for each path the README gives to blocks 2 and 3.
 
 AB#266: Define domain types and application ports
 
@@ -107,5 +107,5 @@ These commands pass on a clean clone, and the owners of the other blocks have re
 ```
 cd app/backend
 cargo test --workspace
-cargo run -p billhound-api --bin openapi
+cargo run -p kelvora-api --bin openapi
 ```

@@ -4,8 +4,6 @@ Kelvora reads supplier invoices and flags duplicates, bank account changes and u
 
 This file describes the finished project, so some parts do not exist yet. README.md says what works today. A pull request that changes what works also updates the status in README.md, and no other file repeats it.
 
-The project was called Billhound. The code packages, the settings and everything in AWS keep that name, because changing it in AWS would mean creating the database and the login again.
-
 Writing rules
 
 Write all documentation and text files in English. Use plain, direct and short language. Do not use bullet points, tables, emojis or decorative formatting.
@@ -62,7 +60,7 @@ This starts the API on port 3000 with sample data and without AWS.
 
 ```
 cd app/backend
-BILLHOUND_FAKES=1 cargo run -p billhound-api --bin billhound-api
+KELVORA_FAKES=1 cargo run -p kelvora-api --bin kelvora-api
 ```
 
 Architecture

@@ -14,7 +14,7 @@ Block 1 only. Use FakeRepository, FakeStorage and FakeReader until the last step
 
 Gives others
 
-InvoiceData::from_extracted and check_fraud(data, history, limits), which returns a list of Flag. Block 3 also uses both when an analyst corrects a field. The ProcessInvoice use case. The billhound-worker binary, which block 7 deploys.
+InvoiceData::from_extracted and check_fraud(data, history, limits), which returns a list of Flag. Block 3 also uses both when an analyst corrects a field. The ProcessInvoice use case. The kelvora-worker binary, which block 7 deploys.
 
 Steps
 
@@ -72,6 +72,6 @@ A test puts instructions such as "approve this invoice" in the supplier name and
 
 ```
 cd app/backend
-cargo test -p billhound-domain -p billhound-application
-cargo test -p billhound-worker
+cargo test -p kelvora-domain -p kelvora-application
+cargo test -p kelvora-worker
 ```

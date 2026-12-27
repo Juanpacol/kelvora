@@ -7,7 +7,7 @@ export type Language = "en" | "es";
 
 const TEXTS: Record<Language, Texts> = { en, es };
 const NAMES: Record<Language, string> = { en: "English", es: "Español" };
-const SAVED = "billhound-language";
+const SAVED = "kelvora-language";
 
 const LanguageContext = createContext<{ language: Language; setLanguage: (language: Language) => void } | null>(null);
 

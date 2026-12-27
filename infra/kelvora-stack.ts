@@ -25,7 +25,7 @@ const LOCAL_WEB = "http://localhost:5173";
 
 // Every login address in the region must be different, so it ends in random
 // characters. Changing it changes the address of the login page.
-const LOGIN_PREFIX = "billhound-7c41e9";
+const LOGIN_PREFIX = "kelvora-7c41e9";
 
 /**
  * What the web app can load and call. If someone gets code into the page, the
@@ -62,17 +62,17 @@ export function webHeaders(region: string): string {
 `;
 }
 
-interface BillhoundProps extends StackProps {
+interface KelvoraProps extends StackProps {
   apiCode: Code;
 }
 
-export class BillhoundStack extends Stack {
-  constructor(scope: Construct, id: string, props: BillhoundProps) {
+export class KelvoraStack extends Stack {
+  constructor(scope: Construct, id: string, props: KelvoraProps) {
     super(scope, id, props);
 
     // It has no connection to GitHub. The deploy uploads the files.
     const webApp = new CfnApp(this, "WebApp", {
-      name: "billhound",
+      name: "kelvora",
       platform: "WEB",
       customHeaders: webHeaders(this.region),
     });
@@ -105,7 +105,7 @@ export class BillhoundStack extends Stack {
 
     const database = new CfnCluster(this, "Database", {
       deletionProtectionEnabled: true,
-      tags: [{ key: "Name", value: "billhound" }],
+      tags: [{ key: "Name", value: "kelvora" }],
     });
     new CfnOutput(this, "DatabaseEndpoint", { value: database.attrEndpoint });
 

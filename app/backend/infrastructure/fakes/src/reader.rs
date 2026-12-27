@@ -1,8 +1,8 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use async_trait::async_trait;
-use billhound_application::{AppError, ports::InvoiceReader};
-use billhound_domain::{ExtractedInvoice, ReadInfo};
+use kelvora_application::{AppError, ports::InvoiceReader};
+use kelvora_domain::{ExtractedInvoice, ReadInfo};
 
 /// Returns the same answer for every file.
 pub struct FakeReader {

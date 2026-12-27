@@ -1,12 +1,12 @@
 [package]
-name = "billhound-s3"
+name = "kelvora-s3"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
 [dependencies]
-billhound-application.workspace = true
-billhound-domain.workspace = true
+kelvora-application.workspace = true
+kelvora-domain.workspace = true
 async-trait = "0.1.92"
 aws-config = { version = "1.15.0", features = ["behavior-version-latest"] }
 aws-sdk-s3 = "1.167.0"

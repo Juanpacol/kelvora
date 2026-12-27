@@ -3,8 +3,8 @@
 use std::error::Error;
 
 use aws_lambda_events::sqs::SqsEvent;
-use billhound_application::{AppError, process_invoice::ProcessInvoice};
-use billhound_domain::InvoiceId;
+use kelvora_application::{AppError, process_invoice::ProcessInvoice};
+use kelvora_domain::InvoiceId;
 use serde::Deserialize;
 use uuid::Uuid;
 

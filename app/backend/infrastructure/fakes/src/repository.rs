@@ -1,8 +1,8 @@
 use std::{collections::HashMap, sync::Mutex};
 
 use async_trait::async_trait;
-use billhound_application::{AppError, ports::InvoiceRepository};
-use billhound_domain::{
+use kelvora_application::{AppError, ports::InvoiceRepository};
+use kelvora_domain::{
     AnalysisInfo, Correction, Decision, FailureReason, Flag, FraudLimits, Invoice, InvoiceData,
     InvoiceId, InvoiceStatus, Outcome, PastInvoice, SupplierHistory, SupplierTaxId,
 };

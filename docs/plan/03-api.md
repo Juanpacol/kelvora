@@ -16,13 +16,13 @@ Block 1. Use FakeRepository and FakeStorage until the last step, which needs blo
 
 Gives others
 
-The five endpoints frozen in block 1, for block 6. The billhound-api binary, which block 7 deploys. The use cases CreateInvoice, ListInvoices, GetInvoice, DecideInvoice and CorrectInvoice.
+The five endpoints frozen in block 1, for block 6. The kelvora-api binary, which block 7 deploys. The use cases CreateInvoice, ListInvoices, GetInvoice, DecideInvoice and CorrectInvoice.
 
 Steps
 
 AB#270: Run the API locally with fakes
 
-When BILLHOUND_FAKES is 1, main.rs serves the axum app on port 3000 with the fakes. Without it, the API refuses to start until the last step connects the real services.
+When KELVORA_FAKES is 1, main.rs serves the axum app on port 3000 with the fakes. Without it, the API refuses to start until the last step connects the real services.
 
 Turn each AppError into a status and an ErrorBody in one place: 404 for NotFound, 409 for WrongStatus and Conflict, and 503 for Unavailable. An unexpected error is also 503. Log the detail but do not send it.
 
@@ -42,7 +42,7 @@ AB#274: Identify the analyst from the login
 
 API Gateway checks the Cognito token before calling the API. Read the username from the access token claims in the request context. If it is missing, return 401.
 
-With fakes, use the fixed name local-analyst. That path must only exist when BILLHOUND_FAKES is 1. Never take the analyst name from the request body.
+With fakes, use the fixed name local-analyst. That path must only exist when KELVORA_FAKES is 1. Never take the analyst name from the request body.
 
 AB#275: Record the analyst decision
 
@@ -64,7 +64,7 @@ The analyst comes from the login, as in a decision. Only an InReview invoice acc
 
 AB#292: Connect the API to real services
 
-Without BILLHOUND_FAKES, run the same router on Lambda through lambda_http. In main.rs, build DsqlRepository and S3Storage from the settings in block 1. Create them once at startup. The API never needs the Muse Spark key.
+Without KELVORA_FAKES, run the same router on Lambda through lambda_http. In main.rs, build DsqlRepository and S3Storage from the settings in block 1. Create them once at startup. The API never needs the Muse Spark key.
 
 Done when
 
@@ -76,8 +76,8 @@ This works on a laptop without AWS.
 
 ```
 cd app/backend
-cargo test -p billhound-api
-BILLHOUND_FAKES=1 cargo run -p billhound-api --bin billhound-api
+cargo test -p kelvora-api
+KELVORA_FAKES=1 cargo run -p kelvora-api --bin kelvora-api
 curl http://localhost:3000/invoices
 ```
 

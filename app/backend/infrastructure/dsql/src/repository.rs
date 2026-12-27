@@ -2,8 +2,8 @@ use std::collections::HashMap;
 
 use async_trait::async_trait;
 use aurora_dsql_sqlx_connector::pool;
-use billhound_application::{AppError, ports::InvoiceRepository};
-use billhound_domain::{
+use kelvora_application::{AppError, ports::InvoiceRepository};
+use kelvora_domain::{
     AnalysisInfo, Correction, Decision, FailureReason, Flag, FraudLimits, Invoice, InvoiceData,
     InvoiceId, InvoiceStatus, Outcome, SupplierHistory, SupplierTaxId,
 };

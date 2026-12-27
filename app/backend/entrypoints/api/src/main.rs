@@ -1,15 +1,15 @@
 use std::{env, sync::Arc};
 
-use billhound_api::{AppState, Login, router};
-use billhound_dsql::DsqlRepository;
-use billhound_fakes::{FakeRepository, FakeStorage};
-use billhound_s3::S3Storage;
+use kelvora_api::{AppState, Login, router};
+use kelvora_dsql::DsqlRepository;
+use kelvora_fakes::{FakeRepository, FakeStorage};
+use kelvora_s3::S3Storage;
 use lambda_http::Error;
 use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
-    if env::var("BILLHOUND_FAKES").as_deref() == Ok("1") {
+    if env::var("KELVORA_FAKES").as_deref() == Ok("1") {
         run_with_fakes().await
     } else {
         run_on_lambda().await
@@ -43,6 +43,5 @@ async fn run_on_lambda() -> Result<(), Error> {
 }
 
 fn setting(name: &str) -> Result<String, Error> {
-    env::var(name)
-        .map_err(|_| format!("set {name}, or BILLHOUND_FAKES=1 to use sample data").into())
+    env::var(name).map_err(|_| format!("set {name}, or KELVORA_FAKES=1 to use sample data").into())
 }

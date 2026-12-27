@@ -18,9 +18,9 @@ edition = "2024"
 publish = false
 
 [workspace.dependencies]
-billhound-domain = { path = "domain" }
-billhound-application = { path = "application" }
-billhound-contracts = { path = "contracts" }
-billhound-fakes = { path = "infrastructure/fakes" }
-billhound-dsql = { path = "infrastructure/dsql" }
-billhound-s3 = { path = "infrastructure/s3" }
+kelvora-domain = { path = "domain" }
+kelvora-application = { path = "application" }
+kelvora-contracts = { path = "contracts" }
+kelvora-fakes = { path = "infrastructure/fakes" }
+kelvora-dsql = { path = "infrastructure/dsql" }
+kelvora-s3 = { path = "infrastructure/s3" }

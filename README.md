@@ -4,8 +4,6 @@ Kelvora helps a company check supplier invoices before paying them. It reads eac
 
 It looks for three things: duplicate invoices, a change of bank account and unusual amounts. It is a demo in Spanish and English, and all its data is invented.
 
-The project was called Billhound. The code packages, the settings and everything in AWS keep that name, because changing it in AWS would mean creating the database and the login again.
-
 Status
 
 The project is in progress. This section says what works today.
@@ -36,7 +34,7 @@ Install Rust with rustup. The right version downloads by itself. You do not need
 
 ```
 cd app/backend
-BILLHOUND_FAKES=1 cargo run -p billhound-api --bin billhound-api
+KELVORA_FAKES=1 cargo run -p kelvora-api --bin kelvora-api
 ```
 
 In another terminal, list the invoices, then approve one that has a flag. The second command needs jq, and sends the data you saw along with the decision. The data goes back to the start when you stop the API.
@@ -61,7 +59,7 @@ To use the API in AWS, log in with the AWS CLI and write its addresses to a file
 
 ```
 cd app/web
-aws cloudformation describe-stacks --region us-east-1 --stack-name Billhound | jq -r '
+aws cloudformation describe-stacks --region us-east-1 --stack-name Kelvora | jq -r '
   .Stacks[0].Outputs | map({(.OutputKey): .OutputValue}) | add |
   "VITE_API_URL=\(.ApiUrl)",
   "VITE_COGNITO_AUTHORITY=\(.LoginAuthority)",

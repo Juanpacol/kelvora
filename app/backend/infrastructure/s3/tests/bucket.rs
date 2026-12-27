@@ -3,9 +3,9 @@
 
 use std::env;
 
-use billhound_application::{AppError, ports::InvoiceStorage};
-use billhound_domain::InvoiceId;
-use billhound_s3::S3Storage;
+use kelvora_application::{AppError, ports::InvoiceStorage};
+use kelvora_domain::InvoiceId;
+use kelvora_s3::S3Storage;
 use reqwest::{Client, StatusCode};
 
 const PDF: &[u8] = include_bytes!("../../../../../fixtures/demo-1.pdf");
@@ -81,7 +81,7 @@ async fn a_file_over_ten_megabytes_is_unreadable() {
 #[tokio::test]
 #[ignore = "needs an S3 bucket"]
 async fn a_bucket_that_does_not_exist_is_unavailable() {
-    let storage = S3Storage::connect("billhound-this-bucket-does-not-exist").await;
+    let storage = S3Storage::connect("kelvora-this-bucket-does-not-exist").await;
     let result = storage.read_pdf(InvoiceId::random()).await;
     let expected = AppError::Unavailable("S3 failed: NoSuchBucket".into());
     assert_eq!(result, Err(expected));

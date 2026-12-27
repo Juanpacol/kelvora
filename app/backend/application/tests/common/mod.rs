@@ -1,13 +1,13 @@
 use std::sync::Mutex;
 
 use async_trait::async_trait;
-use billhound_application::{AppError, ports::InvoiceRepository};
-use billhound_domain::{
+use kelvora_application::{AppError, ports::InvoiceRepository};
+use kelvora_domain::{
     AnalysisInfo, Correction, Decision, DuplicateReason, ExtractedInvoice, FailureReason, Flag,
     FraudLimits, Invoice, InvoiceData, InvoiceId, InvoiceStatus, ReadInfo, SupplierHistory,
     SupplierTaxId,
 };
-use billhound_fakes::FakeRepository;
+use kelvora_fakes::FakeRepository;
 
 /// Before each save, another worker saves the next invoice of `rivals` with
 /// the same data.

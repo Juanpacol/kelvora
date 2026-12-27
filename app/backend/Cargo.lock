@@ -727,127 +727,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
-name = "billhound-api"
-version = "0.1.0"
-dependencies = [
- "axum",
- "billhound-application",
- "billhound-contracts",
- "billhound-domain",
- "billhound-dsql",
- "billhound-fakes",
- "billhound-s3",
- "lambda_http",
- "serde",
- "serde_json",
- "tokio",
- "tower",
- "tracing",
- "tracing-subscriber",
- "utoipa",
- "utoipa-axum",
- "uuid",
-]
-
-[[package]]
-name = "billhound-application"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "billhound-domain",
- "billhound-fakes",
- "chrono",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "billhound-contracts"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "serde",
- "utoipa",
- "uuid",
-]
-
-[[package]]
-name = "billhound-domain"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "uuid",
-]
-
-[[package]]
-name = "billhound-dsql"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "aurora-dsql-sqlx-connector",
- "billhound-application",
- "billhound-domain",
- "billhound-fakes",
- "chrono",
- "sqlx",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "billhound-fakes"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "billhound-application",
- "billhound-domain",
- "chrono",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "billhound-muse-spark"
-version = "0.1.0"
-dependencies = [
- "billhound-domain",
- "chrono",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "billhound-s3"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "aws-config",
- "aws-sdk-s3",
- "billhound-application",
- "billhound-domain",
- "reqwest",
- "tokio",
-]
-
-[[package]]
-name = "billhound-worker"
-version = "0.1.0"
-dependencies = [
- "aws_lambda_events",
- "billhound-application",
- "billhound-domain",
- "billhound-fakes",
- "chrono",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2145,6 +2024,127 @@ dependencies = [
  "futures-util",
  "tokio",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "kelvora-api"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "kelvora-application",
+ "kelvora-contracts",
+ "kelvora-domain",
+ "kelvora-dsql",
+ "kelvora-fakes",
+ "kelvora-s3",
+ "lambda_http",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+ "tracing",
+ "tracing-subscriber",
+ "utoipa",
+ "utoipa-axum",
+ "uuid",
+]
+
+[[package]]
+name = "kelvora-application"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "kelvora-domain",
+ "kelvora-fakes",
+ "thiserror",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "kelvora-contracts"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "utoipa",
+ "uuid",
+]
+
+[[package]]
+name = "kelvora-domain"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "uuid",
+]
+
+[[package]]
+name = "kelvora-dsql"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "aurora-dsql-sqlx-connector",
+ "chrono",
+ "kelvora-application",
+ "kelvora-domain",
+ "kelvora-fakes",
+ "sqlx",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "kelvora-fakes"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "chrono",
+ "kelvora-application",
+ "kelvora-domain",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
+name = "kelvora-muse-spark"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "kelvora-domain",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kelvora-s3"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "aws-config",
+ "aws-sdk-s3",
+ "kelvora-application",
+ "kelvora-domain",
+ "reqwest",
+ "tokio",
+]
+
+[[package]]
+name = "kelvora-worker"
+version = "0.1.0"
+dependencies = [
+ "aws_lambda_events",
+ "chrono",
+ "kelvora-application",
+ "kelvora-domain",
+ "kelvora-fakes",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
 ]
 
 [[package]]

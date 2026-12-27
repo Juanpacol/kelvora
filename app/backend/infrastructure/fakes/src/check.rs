@@ -1,10 +1,10 @@
-use billhound_application::{AppError, ports::InvoiceRepository};
-use billhound_domain::{
+use chrono::{DateTime, Duration, NaiveDate, Utc};
+use kelvora_application::{AppError, ports::InvoiceRepository};
+use kelvora_domain::{
     AnalysisInfo, BankAccount, Correction, Currency, Decision, DuplicateReason, FailureReason,
     Flag, FraudLimits, Invoice, InvoiceData, InvoiceId, InvoiceNumber, InvoiceStatus, Money,
     Outcome, ReadInfo, SupplierHistory, SupplierTaxId,
 };
-use chrono::{DateTime, Duration, NaiveDate, Utc};
 
 type Repository<'a> = &'a dyn InvoiceRepository;
 

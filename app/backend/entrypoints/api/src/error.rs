@@ -4,8 +4,8 @@ use axum::{
     http::StatusCode,
     response::{IntoResponse, Response},
 };
-use billhound_application::AppError;
-use billhound_contracts::{ErrorBody, ErrorCode};
+use kelvora_application::AppError;
+use kelvora_contracts::{ErrorBody, ErrorCode};
 
 /// The only place that turns an error into an HTTP answer.
 #[derive(Debug)]

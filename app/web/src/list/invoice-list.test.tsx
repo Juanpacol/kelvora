@@ -8,7 +8,7 @@ import { fakeApi } from "../api/fake.ts";
 import { LanguageProvider } from "../texts/language.tsx";
 import { InvoiceList } from "./invoice-list.tsx";
 
-beforeEach(() => localStorage.setItem("billhound-language", "en"));
+beforeEach(() => localStorage.setItem("kelvora-language", "en"));
 afterEach(() => {
   cleanup();
   vi.useRealTimers();

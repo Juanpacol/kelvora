@@ -1,10 +1,10 @@
 //! Converts domain types to HTTP types, so the domain never knows about HTTP.
 
-use billhound_contracts::{
+use kelvora_contracts::{
     CorrectionDto, DecisionDto, DuplicateReasonDto, FailureReasonDto, FlagDto, InvoiceDataDto,
     InvoiceDetail, InvoiceStatusDto, InvoiceSummary, MoneyDto, OutcomeDto,
 };
-use billhound_domain::{
+use kelvora_domain::{
     Correction, Decision, DuplicateReason, ExtractedInvoice, FailureReason, Flag, Invoice,
     InvoiceData, InvoiceStatus, Money, Outcome,
 };
