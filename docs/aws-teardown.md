@@ -1,6 +1,6 @@
-Delete Billhound from AWS
+Delete Kelvora from AWS
 
-This guide deletes the whole project and stops its charges. It cannot be undone. You lose the invoices, the decisions, the users and the public address of the web app. The code stays on GitHub.
+This guide deletes the whole project, called Billhound in AWS, and stops its charges. It cannot be undone. You lose the invoices, the decisions, the users and the public address of the web app. The code stays on GitHub.
 
 You need the AWS CLI with an administrator login, and the GitHub CLI. Run all the steps in the same terminal, in this order, because later steps use names that the first one saves.
 

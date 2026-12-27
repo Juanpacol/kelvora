@@ -1,6 +1,6 @@
 Design decisions
 
-This page explains the main choices in Billhound, what we gave up and what we left out. Update it when a choice changes.
+This page explains the main choices in Kelvora, what we gave up and what we left out. Update it when a choice changes.
 
 Invoices are processed through a queue
 

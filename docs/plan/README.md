@@ -119,7 +119,7 @@ Failed files: the analyst sees the failure and uploads the file again as a new i
 
 Users: an administrator creates them in Cognito with a readable username. There is no sign-up and there are no roles, so every user is an analyst.
 
-Environments: one AWS environment in us-east-1, deployed on each merge to main that changes the app or the infrastructure. Tests against real DSQL use a separate throwaway cluster.
+Environments: one AWS environment in us-east-1, deployed on each merge to main that changes the app or the infrastructure, when the DEPLOY_TO_AWS variable of the repository is true. Tests against real DSQL use a separate throwaway cluster.
 
 Database access: the Lambda functions use the DSQL admin role. This is acceptable for a demo with synthetic data, not for real use.
 

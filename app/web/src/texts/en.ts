@@ -47,10 +47,10 @@ export const en: Texts = {
       approved: (analyst, moment) => `Approved by ${analyst} on ${moment}.`,
       rejected: (analyst, moment) => `Rejected by ${analyst} on ${moment}.`,
     },
-    pending: "Billhound is still reading this invoice. Come back in a moment.",
+    pending: "Kelvora is still reading this invoice. Come back in a moment.",
     failure: {
-      unreadable: "Billhound could not read this PDF.",
-      invalid_data: "Billhound read this PDF, but some data is missing or not valid.",
+      unreadable: "Kelvora could not read this PDF.",
+      invalid_data: "Kelvora read this PDF, but some data is missing or not valid.",
     },
     uploadAgain: "Check the file and upload it again.",
     flags: "Flags",

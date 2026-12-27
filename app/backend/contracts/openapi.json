@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Billhound API",
+    "title": "Kelvora API",
     "description": "Upload supplier invoices, review their flags and decide.",
     "version": "1"
   },
