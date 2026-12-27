@@ -1,8 +1,10 @@
-Billhound
+Kelvora
 
-Billhound reads supplier invoices and flags duplicates, bank account changes and unusual amounts. A human analyst always makes the final decision. It is a Spanish and English demo that uses only synthetic data.
+Kelvora reads supplier invoices and flags duplicates, bank account changes and unusual amounts. A human analyst always makes the final decision. It is a Spanish and English demo that uses only synthetic data.
 
 This file describes the finished project, so some parts do not exist yet. README.md says what works today. A pull request that changes what works also updates the status in README.md, and no other file repeats it.
+
+The project was called Billhound. The code packages, the settings and everything in AWS keep that name, because changing it in AWS would mean creating the database and the login again.
 
 Writing rules
 

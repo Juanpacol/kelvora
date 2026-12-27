@@ -1,6 +1,7 @@
 name: infra
 
 # Other changes, like documents, do not touch the published app.
+# The jobs that use AWS only run when the DEPLOY_TO_AWS variable is true.
 on:
   pull_request:
     paths: [app/backend/**, infra/**, .github/workflows/infra.yml]
@@ -44,7 +45,7 @@ jobs:
 
   # Shows what the pull request changes in AWS. Forks get no AWS access.
   infra-diff:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: vars.DEPLOY_TO_AWS == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     needs: infra-test
     runs-on: ubuntu-latest
     permissions:
@@ -70,7 +71,7 @@ jobs:
           { echo '```'; cat diff.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   infra-deploy:
-    if: github.event_name == 'push'
+    if: vars.DEPLOY_TO_AWS == 'true' && github.event_name == 'push'
     needs: infra-test
     runs-on: ubuntu-latest
     # One deploy at a time. A running deploy is never cancelled.

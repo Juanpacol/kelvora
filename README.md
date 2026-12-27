@@ -1,8 +1,10 @@
-Billhound
+Kelvora
 
-Billhound helps a company check supplier invoices before paying them. It reads each invoice, warns about possible fraud and leaves the decision to a person.
+Kelvora helps a company check supplier invoices before paying them. It reads each invoice, warns about possible fraud and leaves the decision to a person.
 
 It looks for three things: duplicate invoices, a change of bank account and unusual amounts. It is a demo in Spanish and English, and all its data is invented.
+
+The project was called Billhound. The code packages, the settings and everything in AWS keep that name, because changing it in AWS would mean creating the database and the login again.
 
 Status
 
@@ -14,9 +16,9 @@ The code that processes an uploaded invoice is written and tested. It checks the
 
 The first flags you see are part of the sample data. When you correct an invoice, the real rules run.
 
-In AWS there is private storage for the PDFs, a queue, an empty database, a login with Cognito, the API and the web app on Amplify. They deploy on each merge to main that changes the app or the infrastructure.
+In AWS there is private storage for the PDFs, a queue, an empty database, a login with Cognito, the API and the web app on Amplify. The deploy from this repository is off for now.
 
-The code that saves invoices in that database and PDFs in that storage is written and tested on real AWS services. So is the command that creates the tables. The API in AWS checks the login and uses both. Each deploy updates the tables.
+The code that saves invoices in that database and PDFs in that storage is written and tested on real AWS services. So is the command that creates the tables. The API in AWS checks the login and uses both. Each deploy also updates the tables.
 
 The web app shows the list of sample invoices in Spanish or English, with their status and flags. It has a status filter and refreshes by itself while an invoice is being read.
 

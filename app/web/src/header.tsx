@@ -4,7 +4,7 @@ export function Header({ onLogOut }: { onLogOut?: () => void }) {
   const { texts } = useLanguage();
   return (
     <header>
-      <h1>Billhound</h1>
+      <h1>Kelvora</h1>
       <div className="options">
         <LanguageSwitch />
         {onLogOut && (

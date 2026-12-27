@@ -27,7 +27,7 @@ pub struct AppState {
 
 #[derive(OpenApi)]
 #[openapi(info(
-    title = "Billhound API",
+    title = "Kelvora API",
     description = "Upload supplier invoices, review their flags and decide.",
     version = "1"
 ))]
