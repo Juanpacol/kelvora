@@ -158,3 +158,23 @@ test("the API can only use the invoice files and the database", () => {
     },
   });
 });
+
+test("an alarm tells by email that an invoice failed or the API has errors", () => {
+  template.resourceCountIs("AWS::CloudWatch::Alarm", 2);
+  for (const metric of [
+    { Namespace: "AWS/SQS", MetricName: "ApproximateNumberOfMessagesVisible" },
+    { Namespace: "AWS/ApiGateway", MetricName: "5xx" },
+  ]) {
+    template.hasResourceProperties("AWS::CloudWatch::Alarm", {
+      ...metric,
+      Threshold: 1,
+      ComparisonOperator: "GreaterThanOrEqualToThreshold",
+      TreatMissingData: "notBreaching",
+      AlarmActions: [{ Ref: Match.stringLikeRegexp("^Alarms") }],
+    });
+  }
+});
+
+test("no email address is in the code", () => {
+  template.resourceCountIs("AWS::SNS::Subscription", 0);
+});

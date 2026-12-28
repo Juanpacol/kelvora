@@ -3,6 +3,8 @@ import { CfnApp, CfnBranch } from "aws-cdk-lib/aws-amplify";
 import { CorsHttpMethod, HttpApi, HttpMethod } from "aws-cdk-lib/aws-apigatewayv2";
 import { HttpUserPoolAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
 import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations";
+import { Alarm, ComparisonOperator, type IMetric, TreatMissingData } from "aws-cdk-lib/aws-cloudwatch";
+import { SnsAction } from "aws-cdk-lib/aws-cloudwatch-actions";
 import {
   AccountRecovery,
   CfnManagedLoginBranding,
@@ -17,6 +19,7 @@ import { Architecture, type Code, Function, Runtime } from "aws-cdk-lib/aws-lamb
 import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 import { BlockPublicAccess, Bucket, EventType, HttpMethods } from "aws-cdk-lib/aws-s3";
 import { SqsDestination } from "aws-cdk-lib/aws-s3-notifications";
+import { Topic } from "aws-cdk-lib/aws-sns";
 import { Queue } from "aws-cdk-lib/aws-sqs";
 import type { Construct } from "constructs";
 
@@ -192,5 +195,25 @@ export class KelvoraStack extends Stack {
       throttle: { rateLimit: 2, burstLimit: 10 },
     });
     new CfnOutput(this, "ApiUrl", { value: stage.url });
+
+    // A person subscribes their email by hand, so no address is in the code.
+    const alarms = new Topic(this, "Alarms");
+    const alarm = (id: string, description: string, metric: IMetric) =>
+      new Alarm(this, id, {
+        alarmDescription: description,
+        metric,
+        threshold: 1,
+        evaluationPeriods: 1,
+        comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+        // No data means that nothing happened.
+        treatMissingData: TreatMissingData.NOT_BREACHING,
+      }).addAlarmAction(new SnsAction(alarms));
+    alarm(
+      "FailedInvoicesAlarm",
+      "An invoice could not be processed. It waits in the failed queue.",
+      failed.metricApproximateNumberOfMessagesVisible(),
+    );
+    alarm("ApiErrorsAlarm", "The API answered with a server error.", stage.metricServerError({ statistic: "Sum" }));
+    new CfnOutput(this, "AlarmTopicArn", { value: alarms.topicArn });
   }
 }
