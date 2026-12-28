@@ -131,9 +131,9 @@ test("the web app has no connection to GitHub", () => {
   });
 });
 
-test("the API accepts 10 requests per second with bursts of 20", () => {
+test("the API accepts 2 requests per second with bursts of 10", () => {
   template.hasResourceProperties("AWS::ApiGatewayV2::Stage", {
-    DefaultRouteSettings: { ThrottlingRateLimit: 10, ThrottlingBurstLimit: 20 },
+    DefaultRouteSettings: { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 10 },
   });
 });
 

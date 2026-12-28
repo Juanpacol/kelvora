@@ -82,7 +82,7 @@ Only GET and POST go to the function. API Gateway answers the browser checks bef
 
 The stack output ApiUrl is the address of the API. CI builds the function once, and the diff and the deploy use that same file.
 
-Limit API Gateway to 10 requests per second, with short bursts of 20. These are starting values for a small demo.
+Limit API Gateway to 2 requests per second, with short bursts of 10. A low limit caps the cost of abuse, and it is enough for a small demo.
 
 AB#260: Run database migrations on deploy
 
