@@ -189,7 +189,7 @@ export class KelvoraStack extends Stack {
     const stage = gateway.addStage("Live", {
       stageName: "$default",
       autoDeploy: true,
-      throttle: { rateLimit: 10, burstLimit: 20 },
+      throttle: { rateLimit: 2, burstLimit: 10 },
     });
     new CfnOutput(this, "ApiUrl", { value: stage.url });
   }
