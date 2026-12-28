@@ -19,6 +19,15 @@ defaults:
     working-directory: infra
 
 jobs:
+  # On main the deploy waits for these. Pull requests run them on their own.
+  backend:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/backend.yml
+
+  web:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/web.yml
+
   infra-test:
     runs-on: ubuntu-latest
     steps:
@@ -72,7 +81,7 @@ jobs:
 
   infra-deploy:
     if: vars.DEPLOY_TO_AWS == 'true' && github.event_name == 'push'
-    needs: infra-test
+    needs: [backend, web, infra-test]
     runs-on: ubuntu-latest
     # One deploy at a time. A running deploy is never cancelled.
     concurrency:
