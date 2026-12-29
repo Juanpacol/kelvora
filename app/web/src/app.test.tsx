@@ -46,6 +46,18 @@ test("the switch changes the texts and the app remembers it", async () => {
   expect(screen.getByLabelText("Idioma")).toBeTruthy();
 });
 
+test("the button changes the theme and the app remembers it", async () => {
+  open(["en"]);
+  expect(document.documentElement.dataset.theme).toBe("light");
+  await userEvent.click(screen.getByRole("button", { name: "Use dark mode" }));
+  expect(document.documentElement.dataset.theme).toBe("dark");
+
+  cleanup();
+  open(["en"]);
+  await userEvent.click(screen.getByRole("button", { name: "Use light mode" }));
+  expect(document.documentElement.dataset.theme).toBe("light");
+});
+
 test("an error is shown in the chosen language", async () => {
   const api = { ...fakeApi(), listInvoices: () => Promise.reject(new ApiError("unauthorized")) };
   open(["es"], api);

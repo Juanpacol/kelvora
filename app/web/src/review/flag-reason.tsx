@@ -1,14 +1,14 @@
 import type { Flag } from "../api/api.ts";
+import { FlagBadge } from "../flag-badge.tsx";
 import { invoiceLink } from "../route.ts";
 import { formatMoney } from "../texts/format.ts";
 import { useLanguage } from "../texts/language.tsx";
 
 /** Says why the invoice has the flag. A flag is a warning, never an accusation. */
 export function FlagReason({ flag }: { flag: Flag }) {
-  const { texts } = useLanguage();
   return (
     <>
-      <span className="flag">{texts.flag[flag.type]}</span>
+      <FlagBadge type={flag.type} />
       <p>
         <Reason flag={flag} />
       </p>

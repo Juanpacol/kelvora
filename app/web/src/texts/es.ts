@@ -2,6 +2,7 @@ import type { Texts } from "./texts.ts";
 
 export const es: Texts = {
   language: "Idioma",
+  theme: { dark: "Usar modo oscuro", light: "Usar modo claro" },
   loading: "Cargando",
   retry: "Intentar de nuevo",
   cancel: "Cancelar",

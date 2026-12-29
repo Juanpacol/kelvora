@@ -27,7 +27,7 @@ export function DecisionForm({ api, ...props }: FormProps & { api: Api }) {
         <button type="button" className="main" onClick={() => setOutcome("approved")}>
           {texts.decision.approve}
         </button>
-        <button type="button" onClick={() => setOutcome("rejected")}>
+        <button type="button" className="danger" onClick={() => setOutcome("rejected")}>
           {texts.decision.reject}
         </button>
       </div>
@@ -43,7 +43,7 @@ export function DecisionForm({ api, ...props }: FormProps & { api: Api }) {
       </label>
       {error && <p role="alert">{texts.error[error]}</p>}
       <div className="actions">
-        <button type="submit" className="main" disabled={sending}>
+        <button type="submit" className={outcome === "approved" ? "main" : "danger final"} disabled={sending}>
           {texts.decision.yes[outcome]}
         </button>
         <button type="button" disabled={sending} onClick={() => setOutcome(undefined)}>

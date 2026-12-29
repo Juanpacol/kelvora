@@ -1,6 +1,8 @@
+import { ArrowLeft, FileText } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { type Api, ApiError, type ErrorCode, type InvoiceData, type InvoiceDetail } from "../api/api.ts";
 import { ErrorMessage } from "../error-message.tsx";
+import { Loading } from "../loading.tsx";
 import { LIST_LINK } from "../route.ts";
 import { formatMoment } from "../texts/format.ts";
 import { useLanguage } from "../texts/language.tsx";
@@ -39,12 +41,15 @@ export function Review({ api, id }: { api: Api; id: string }) {
 
   return (
     <section aria-labelledby="review">
-      <a href={LIST_LINK}>{texts.review.back}</a>
+      <a href={LIST_LINK} className="back">
+        <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
+        {texts.review.back}
+      </a>
       <h2 id="review" ref={title} tabIndex={-1}>
         {texts.review.title}
       </h2>
       {error && <ErrorMessage code={error} onRetry={retry} />}
-      {!error && !invoice && <p role="status">{texts.loading}</p>}
+      {!error && !invoice && <Loading />}
       {invoice && <Invoice api={api} invoice={invoice} onChange={setInvoice} />}
     </section>
   );
@@ -83,7 +88,7 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
 
   return (
     <div className="review">
-      <div>
+      <div className="card">
         <p className="file-name">{invoice.file_name}</p>
         <p>
           <span className={`badge ${status}`}>{texts.status[status]}</span>
@@ -153,5 +158,12 @@ function Pdf({ url }: { url?: string | null }) {
   const { texts } = useLanguage();
   const [first] = useState(url);
   // Hides the page thumbnails, so the page is larger.
-  return first ? <iframe src={`${first}#navpanes=0`} title={texts.review.pdf} /> : <p className="empty">{texts.review.noPdf}</p>;
+  return first ? (
+    <iframe src={`${first}#navpanes=0`} title={texts.review.pdf} />
+  ) : (
+    <p className="empty">
+      <FileText size={20} strokeWidth={1.5} aria-hidden />
+      {texts.review.noPdf}
+    </p>
+  );
 }

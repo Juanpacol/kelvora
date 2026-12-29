@@ -3,6 +3,7 @@ import type { DuplicateReason, ErrorCode, FailureReason, Flag, InvoiceData, Invo
 /** Every text of the app. A language that misses one does not compile. */
 export interface Texts {
   language: string;
+  theme: { dark: string; light: string };
   loading: string;
   retry: string;
   cancel: string;
