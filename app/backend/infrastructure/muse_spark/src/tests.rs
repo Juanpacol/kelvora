@@ -141,3 +141,98 @@ async fn every_fixture_is_read_as_expected() {
     assert_eq!(tested, 13);
     assert!(wrong.is_empty(), "wrong: {wrong:?}");
 }
+
+const FIELDS: [&str; 7] = [
+    "supplier_name",
+    "supplier_tax_id",
+    "invoice_number",
+    "issue_date",
+    "total",
+    "currency",
+    "bank_account",
+];
+
+/// Spaces and punctuation do not matter in tax IDs and accounts.
+fn comparable(field: &str, value: Option<&str>) -> Option<String> {
+    let value = value?.trim();
+    Some(match field {
+        "supplier_tax_id" | "bank_account" => value
+            .chars()
+            .filter(char::is_ascii_alphanumeric)
+            .collect::<String>()
+            .to_uppercase(),
+        "total" => value
+            .parse::<f64>()
+            .map_or_else(|_| value.to_owned(), |total| format!("{total:.2}")),
+        _ => value.to_owned(),
+    })
+}
+
+/// Prints how well the originals and the hard copies are read. The copies are
+/// made with scripts/make-eval-set.py. It does not fail when a field is wrong.
+#[tokio::test]
+#[ignore = "calls the real API with MUSE_SPARK_API_KEY"]
+async fn evaluation_report() {
+    let key = std::env::var("MUSE_SPARK_API_KEY").expect("MUSE_SPARK_API_KEY is not set");
+    let reader = MuseSparkReader::new(BASE_URL, key, TIMEOUT).unwrap();
+    let folder = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../fixtures");
+    let mut files: Vec<_> = [folder.clone(), folder.join("evals")]
+        .iter()
+        .filter_map(|folder| fs::read_dir(folder).ok())
+        .flatten()
+        .map(|entry| entry.unwrap().path())
+        .filter(|path| path.extension().is_some_and(|extension| extension == "pdf"))
+        .collect();
+    files.sort();
+
+    // Correct fields, fields, seconds and tokens of each kind of copy.
+    let mut totals = std::collections::BTreeMap::new();
+    for path in files {
+        let stem = path.file_stem().unwrap().to_str().unwrap();
+        let (name, kind) = stem.split_once('.').unwrap_or((stem, "original"));
+        let json = fs::read_to_string(folder.join(format!("{name}.json"))).unwrap();
+        let data = serde_json::from_str::<Value>(&json).unwrap()["data"].clone();
+        if data.is_null() {
+            continue;
+        }
+        let start = std::time::Instant::now();
+        let result = reader.read(&fs::read(&path).unwrap()).await;
+        let seconds = start.elapsed().as_secs_f64();
+        let total = totals.entry(kind.to_owned()).or_insert((0, 0, 0.0, 0));
+        total.1 += FIELDS.len();
+        total.2 += seconds;
+        let (got, info) = match result {
+            Ok(answer) => answer,
+            Err(error) => {
+                println!("{stem}: {error}");
+                continue;
+            }
+        };
+        total.3 += info.input_tokens + info.output_tokens;
+        let got = [
+            got.supplier_name,
+            got.supplier_tax_id,
+            got.invoice_number,
+            got.issue_date,
+            got.total,
+            got.currency,
+            got.bank_account,
+        ];
+        for (field, value) in FIELDS.iter().zip(got) {
+            let expected = data[*field].as_str();
+            if comparable(field, expected) == comparable(field, value.as_deref()) {
+                total.0 += 1;
+            } else {
+                println!("{stem}: {field} expected {expected:?}, read {value:?}");
+            }
+        }
+    }
+    for (kind, (correct, fields, seconds, tokens)) in totals {
+        let files = fields / FIELDS.len();
+        println!(
+            "{kind}: {correct} of {fields} fields, {:.1} seconds and {} tokens per file",
+            seconds / files as f64,
+            tokens as usize / files
+        );
+    }
+}
