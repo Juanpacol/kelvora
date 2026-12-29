@@ -55,6 +55,12 @@ The last command shows the name of each log group. Delete each one with this com
 aws logs delete-log-group --log-group-name NAME
 ```
 
+The Muse Spark key was saved by hand, so no stack deletes it.
+
+```
+aws ssm delete-parameter --name /kelvora/muse-spark-key
+```
+
 5. Delete the access of GitHub
 
 ```
