@@ -1,0 +1,14 @@
+{
+  "language": "es",
+  "status": "in_review",
+  "data": {
+    "supplier_name": "Logística Inventada del Sur S.A.",
+    "supplier_tax_id": "ES-A73640918",
+    "invoice_number": "LIS-26-00873",
+    "issue_date": "2026-05-19",
+    "total": "6184.73",
+    "currency": "EUR",
+    "bank_account": "ES00 9302 7716 4408 2253 6189"
+  },
+  "flags": []
+}

@@ -29,6 +29,18 @@ Limits
 
 Each file was read once. The copies are made by a script, not by a real scanner or phone.
 
+Harder layouts
+
+Four invoices in fixtures/complex have two pages, a withholding, a previous balance, a crossed out bank account and hidden text. The reader got 27 of 28 fields. It left out the routing number of a US account.
+
+Invoices made by others
+
+19 invoices of InvoiceBenchmark, from jngb-labs on Hugging Face with the MIT license, were read correctly: 133 of 133 fields, at 6.1 seconds and 4343 tokens per file. One credit note was left out, because Kelvora does not accept them.
+
+These invoices have no tax ID, so 19 of those fields only check that the reader did not invent one. Kelvora would mark them as failed. The set is in English, synthetic and not committed.
+
+To measure a folder outside the repository, put a JSON file next to each PDF and set EVAL_FOLDER to the folder.
+
 Run it again
 
 The script needs Python with Pillow, and pdftoppm from poppler. The last command calls the real API and needs MUSE_SPARK_API_KEY.

@@ -176,8 +176,11 @@ async fn evaluation_report() {
     let key = std::env::var("MUSE_SPARK_API_KEY").expect("MUSE_SPARK_API_KEY is not set");
     let reader = MuseSparkReader::new(BASE_URL, key, TIMEOUT).unwrap();
     let folder = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../fixtures");
-    let mut files: Vec<_> = [folder.clone(), folder.join("evals")]
+    // EVAL_FOLDER adds a folder outside the repository, with a JSON next to each PDF.
+    let extra = std::env::var("EVAL_FOLDER").map(PathBuf::from).ok();
+    let mut files: Vec<_> = [folder.clone(), folder.join("evals"), folder.join("complex")]
         .iter()
+        .chain(&extra)
         .filter_map(|folder| fs::read_dir(folder).ok())
         .flatten()
         .map(|entry| entry.unwrap().path())
@@ -190,7 +193,17 @@ async fn evaluation_report() {
     for path in files {
         let stem = path.file_stem().unwrap().to_str().unwrap();
         let (name, kind) = stem.split_once('.').unwrap_or((stem, "original"));
-        let json = fs::read_to_string(folder.join(format!("{name}.json"))).unwrap();
+        // EVAL_ONLY=complex reads only the files with that in their path.
+        if std::env::var("EVAL_ONLY").is_ok_and(|only| !path.to_string_lossy().contains(&only)) {
+            continue;
+        }
+        let beside = path.with_file_name(format!("{name}.json"));
+        let json = fs::read_to_string(if beside.exists() {
+            beside
+        } else {
+            folder.join(format!("{name}.json"))
+        })
+        .unwrap();
         let data = serde_json::from_str::<Value>(&json).unwrap()["data"].clone();
         if data.is_null() {
             continue;

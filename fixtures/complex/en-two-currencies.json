@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "status": "in_review",
+  "data": {
+    "supplier_name": "Studio Pretend Northwind Ltd",
+    "supplier_tax_id": "GB 418 2076 53",
+    "invoice_number": "NW-2026-0057",
+    "issue_date": "2026-06-11",
+    "total": "12269.00",
+    "currency": "GBP",
+    "bank_account": "GB00 NWPD 2083 5517 6904 32"
+  },
+  "flags": []
+}
