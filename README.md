@@ -10,9 +10,7 @@ The project is in progress. This section says what works today.
 
 The API runs on a laptop with sample invoices. It can list invoices, show one, create an upload, correct a misread field and record the decision of an analyst. Every correction and decision keeps who made it and when.
 
-The code that processes an uploaded invoice is written and tested. It checks the data, runs the three fraud rules and saves the result. The worker calls it when a file arrives, but the worker is not connected to the real services yet.
-
-The code that reads an invoice with Muse Spark is written and was tested with all the sample PDFs. Nothing in AWS uses it yet.
+The worker in AWS processes each uploaded invoice. It reads it with Muse Spark, checks the data, runs the three fraud rules and saves the result. It needs the Muse Spark key, which a person saves in SSM as /kelvora/muse-spark-key.
 
 The first flags you see are part of the sample data. When you correct an invoice, the real rules run.
 
@@ -28,7 +26,7 @@ You can also upload a PDF of your own and see it before you send it. With the sa
 
 The web app can also use the API in AWS, with the Cognito login. The full flow there is not tested with a real user yet.
 
-Still missing: the deploy of the worker, so uploaded invoices are not read yet.
+Still missing: the check of the full flow in AWS, from the upload to the decision.
 
 Run the API
 
@@ -57,7 +55,7 @@ npm ci
 npm run dev
 ```
 
-To use the API in AWS, log in with the AWS CLI and write its addresses to a file that git ignores. You need jq and a Cognito user. Without the worker, an uploaded invoice stays as Reading.
+To use the API in AWS, log in with the AWS CLI and write its addresses to a file that git ignores. You need jq and a Cognito user. Without the key in SSM, an uploaded invoice stays as Reading.
 
 ```
 cd app/web

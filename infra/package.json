@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "cd ../app/backend && cargo lambda build --release --locked --arm64 --output-format zip -p kelvora-api --bin kelvora-api",
+    "build": "cd ../app/backend && cargo lambda build --release --locked --arm64 --output-format zip -p kelvora-api --bin kelvora-api -p kelvora-worker --bin kelvora-worker",
     "test": "tsc && node --test"
   },
   "dependencies": {

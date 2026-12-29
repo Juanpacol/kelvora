@@ -22,7 +22,7 @@ const webUrl = (end = "") => ({
     ],
   ],
 });
-const template = Template.fromStack(new KelvoraStack(new App(), "Kelvora", { apiCode }));
+const template = Template.fromStack(new KelvoraStack(new App(), "Kelvora", { apiCode, workerCode: apiCode }));
 
 test("the invoice bucket is private", () => {
   template.hasResourceProperties("AWS::S3::Bucket", {
@@ -157,6 +157,29 @@ test("the API can only use the invoice files and the database", () => {
       ],
     },
   });
+});
+
+test("the worker takes one invoice at a time, at most two together", () => {
+  template.hasResourceProperties("AWS::Lambda::EventSourceMapping", {
+    BatchSize: 1,
+    ScalingConfig: { MaximumConcurrency: 2 },
+  });
+  template.hasResourceProperties("AWS::Lambda::Function", {
+    Timeout: 180,
+    Environment: { Variables: Match.objectLike({ MUSE_SPARK_KEY_PARAM: "/kelvora/muse-spark-key" }) },
+  });
+});
+
+test("the worker can read invoices, the key and the database, and write no file", () => {
+  const policies = template.findResources("AWS::IAM::Policy", {
+    Properties: { PolicyName: Match.stringLikeRegexp("^WorkerServiceRole") },
+  });
+  const [policy] = Object.values(policies);
+  const actions = policy.Properties.PolicyDocument.Statement.flatMap((s: { Action: string | string[] }) => s.Action);
+  assert.deepEqual(
+    actions.filter((action: string) => !action.startsWith("sqs:")).sort(),
+    ["dsql:DbConnectAdmin", "s3:GetObject", "s3:ListBucket", "ssm:GetParameter"],
+  );
 });
 
 test("an alarm tells by email that an invoice failed or the API has errors", () => {
