@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "status": "in_review",
+  "data": {
+    "supplier_name": "Harborline Imaginary Systems LLC",
+    "supplier_tax_id": "US-84-3159027",
+    "invoice_number": "HIS-90417",
+    "issue_date": "2026-04-02",
+    "total": "10366.65",
+    "currency": "USD",
+    "bank_account": "021948573 6630281947"
+  },
+  "flags": []
+}

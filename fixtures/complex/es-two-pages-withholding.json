@@ -1,0 +1,14 @@
+{
+  "language": "es",
+  "status": "in_review",
+  "data": {
+    "supplier_name": "Consultores Marea Ficticia S.L.P.",
+    "supplier_tax_id": "ES-B48213759",
+    "invoice_number": "MF/2026/0418",
+    "issue_date": "2026-03-07",
+    "total": "47314.35",
+    "currency": "EUR",
+    "bank_account": "ES00 4817 2093 5561 0738 2946"
+  },
+  "flags": []
+}
