@@ -228,11 +228,31 @@ textarea:focus,
   box-shadow: var(--focus-halo);
 }
 
-.upload {
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
   margin-bottom: 2.5rem;
 }
 
-.upload h2 {
+/* The preview of the PDF needs the whole row. */
+.upload:has(iframe) {
+  flex-basis: 100%;
+}
+
+.about {
+  flex: 1 1 20rem;
+}
+
+.about p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.intro h2 {
   font-size: 1.5rem;
   line-height: 1.25;
 }
@@ -670,6 +690,10 @@ textarea {
 
 /* On a phone each invoice is a block, with the total next to the supplier. */
 @media (max-width: 44rem) {
+  .upload {
+    flex-basis: 100%;
+  }
+
   thead {
     position: absolute;
     width: 1px;
