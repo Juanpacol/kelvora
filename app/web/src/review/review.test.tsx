@@ -242,3 +242,12 @@ test("the filter is the same after going back to the list", async () => {
   await userEvent.click(await screen.findByRole("link", { name: "Back to the list" }));
   await waitFor(() => expect(screen.getByRole<HTMLInputElement>("radio", { name: "Rejected" }).checked).toBe(true));
 });
+
+test.each([
+  [NEW_ACCOUNT, "Last approved"],
+  [UNUSUAL, "(5 times the usual)"],
+  [DUPLICATE, "Received before"],
+])("invoice %i shows the values behind its flag", async (number, text) => {
+  open(number);
+  expect(await screen.findByText(text)).toBeTruthy();
+});

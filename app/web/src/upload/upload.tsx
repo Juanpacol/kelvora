@@ -38,6 +38,13 @@ export function Upload({ api, onUploaded }: { api: Api; onUploaded: () => void }
   return (
     <section className="card upload" aria-labelledby="upload">
       <h2 id="upload">{texts.upload.title}</h2>
+      <ol className="steps">
+        {texts.upload.steps.map((step, index) => (
+          <li key={step} aria-current={index === (file ? 1 : 0) ? "step" : undefined}>
+            {step}
+          </li>
+        ))}
+      </ol>
       {file ? (
         <Preview api={api} file={file} onSent={finish} onCancel={() => setFile(undefined)} />
       ) : (
@@ -97,7 +104,7 @@ function Preview({ api, file, onSent, onCancel }: PreviewProps) {
   return (
     <>
       <p className="file-name">{file.name}</p>
-      {url && <iframe src={url} title={texts.upload.preview} />}
+      {url && <iframe src={`${url}#navpanes=0&view=FitH`} title={texts.upload.preview} />}
       {error && (
         <p role="alert">
           {texts.upload.failed} {texts.error[error]}

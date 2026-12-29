@@ -5,7 +5,7 @@ import { ErrorMessage } from "../error-message.tsx";
 import { FlagBadge } from "../flag-badge.tsx";
 import { Loading } from "../loading.tsx";
 import { invoiceLink } from "../route.ts";
-import { formatMoney } from "../texts/format.ts";
+import { formatDay, formatMoney } from "../texts/format.ts";
 import { useLanguage } from "../texts/language.tsx";
 
 const REFRESH_TIME = 5_000;
@@ -41,6 +41,29 @@ export function InvoiceList({ api, status, onFilter }: Props) {
   );
 }
 
+/** What waits for a decision goes first, and the flagged ones before the rest. */
+function priority({ status, flags }: InvoiceSummary): number {
+  return status !== "in_review" ? 2 : flags.length > 0 ? 0 : 1;
+}
+
+/** How much waits for a decision. Each currency has its own sum. */
+function Waiting({ invoices }: { invoices: InvoiceSummary[] }) {
+  const { language, texts } = useLanguage();
+  const review = invoices.filter((invoice) => invoice.status === "in_review");
+  const flagged = review.filter((invoice) => invoice.flags.length > 0);
+  if (review.length === 0) {
+    return null;
+  }
+  const sums = new Map<string, number>();
+  for (const { total } of flagged) {
+    if (total) {
+      sums.set(total.currency, (sums.get(total.currency) ?? 0) + total.minor_units);
+    }
+  }
+  const amounts = [...sums].map(([currency, minor_units]) => formatMoney(language, { currency, minor_units }));
+  return <p className="waiting">{texts.waiting(review.length, flagged.length, amounts.join(" + "))}</p>;
+}
+
 function Invoices({ api, status }: { api: Api; status?: InvoiceStatus }) {
   const { texts } = useLanguage();
   const { invoices, error, retry } = useInvoices(api, status);
@@ -55,12 +78,14 @@ function Invoices({ api, status }: { api: Api; status?: InvoiceStatus }) {
           {status ? texts.list.noneWithStatus : texts.list.empty}
         </p>
       )}
+      {!status && invoices && <Waiting invoices={invoices} />}
       {invoices && invoices.length > 0 && (
         <table>
           <thead>
             <tr>
               <th scope="col">{texts.list.supplier}</th>
               <th scope="col">{texts.list.number}</th>
+              <th scope="col">{texts.list.uploaded}</th>
               <th scope="col" className="total">
                 {texts.list.total}
               </th>
@@ -69,7 +94,7 @@ function Invoices({ api, status }: { api: Api; status?: InvoiceStatus }) {
             </tr>
           </thead>
           <tbody>
-            {invoices.map((invoice) => (
+            {[...invoices].sort((a, b) => priority(a) - priority(b)).map((invoice) => (
               <Row key={invoice.id} invoice={invoice} />
             ))}
           </tbody>
@@ -86,8 +111,9 @@ function Row({ invoice }: { invoice: InvoiceSummary }) {
       <td className="supplier">
         <a href={invoiceLink(invoice.id)}>{invoice.supplier_name ?? invoice.file_name}</a>
       </td>
-      <td className="number">{invoice.invoice_number}</td>
-      <td className="total">{invoice.total && formatMoney(language, invoice.total)}</td>
+      <td className="number">{invoice.invoice_number ?? <Dash />}</td>
+      <td className="uploaded">{formatDay(language, invoice.created_at)}</td>
+      <td className="total">{invoice.total ? formatMoney(language, invoice.total) : <Dash />}</td>
       <td className="status">
         <span className={`badge ${invoice.status}`}>{texts.status[invoice.status]}</span>
         {isLate(invoice) && <p className="late">{texts.list.late}</p>}
@@ -96,9 +122,16 @@ function Row({ invoice }: { invoice: InvoiceSummary }) {
         {invoice.flags.map((flag, index) => (
           <FlagBadge key={index} type={flag.type} />
         ))}
+        {/* Says what each row without flags is waiting for. */}
+        {invoice.flags.length === 0 && <span className="none">{texts.list.without[invoice.status]}</span>}
       </td>
     </tr>
   );
+}
+
+/** A value that the invoice does not have. */
+function Dash() {
+  return <span className="none">—</span>;
 }
 
 /** Loads the list, and again every few seconds while an invoice is being read. */

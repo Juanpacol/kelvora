@@ -22,6 +22,8 @@ The web app shows the list of sample invoices in Spanish or English, with their 
 
 It follows the light or dark mode of the computer, and a button changes it.
 
+With all statuses shown, the invoices with flags that wait for a decision come first, with their total amount. Each flag shows side by side the two values that raised it.
+
 Open an invoice to see its data, its PDF and the reason of each flag, correct a misread field, and approve or reject it. The sample invoices have no PDF yet.
 
 You can also upload a PDF of your own and see it before you send it. With the sample data, nothing leaves the browser and the data it shows is invented.

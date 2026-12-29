@@ -6,7 +6,7 @@ import type { Texts } from "./texts.ts";
 export type Language = "en" | "es";
 
 const TEXTS: Record<Language, Texts> = { en, es };
-const NAMES: Record<Language, string> = { en: "English", es: "Español" };
+const NAMES: Record<Language, string> = { es: "Español", en: "English" };
 const SAVED = "kelvora-language";
 
 const LanguageContext = createContext<{ language: Language; setLanguage: (language: Language) => void } | null>(null);
@@ -39,16 +39,20 @@ export function useLanguage() {
 export function LanguageSwitch() {
   const { language, setLanguage, texts } = useLanguage();
   return (
-    <label>
-      {texts.language}{" "}
-      <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
-        {Object.entries(NAMES).map(([code, name]) => (
-          <option key={code} value={code} lang={code}>
-            {name}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div role="group" aria-label={texts.language} className="segmented">
+      {Object.entries(NAMES).map(([code, name]) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-label={name}
+          aria-pressed={language === code}
+          onClick={() => setLanguage(code as Language)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
   );
 }
 

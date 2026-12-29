@@ -41,7 +41,7 @@ test("the PDF is shown first and sent only after a click", async () => {
   const { create, upload } = open();
   const file = pdf();
   await choose(file);
-  expect(screen.getByTitle("Preview of the PDF").getAttribute("src")).toBe("blob:preview");
+  expect(screen.getByTitle("Preview of the PDF").getAttribute("src")).toBe("blob:preview#navpanes=0&view=FitH");
   expect(create).not.toHaveBeenCalled();
 
   await click("Send");

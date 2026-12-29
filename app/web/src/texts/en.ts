@@ -18,7 +18,7 @@ export const en: Texts = {
     share: (count, total, percent) => `${count} of ${total} (${percent})`,
   },
   about: {
-    title: "What Kelvora does",
+    title: "Check every invoice before you pay.",
     purpose:
       "It reads the invoices of your suppliers and warns you if one looks like a duplicate, comes with a new bank account or has an unusual amount. The decision is always yours.",
   },
@@ -32,6 +32,7 @@ export const en: Texts = {
   },
   upload: {
     title: "Upload an invoice",
+    steps: ["Choose", "Check", "Send"],
     choose: "Choose a PDF",
     limits: "Up to 10 MB. You will see it before you send it.",
     notPdf: "This file is not a PDF.",
@@ -51,6 +52,14 @@ export const en: Texts = {
     total: "Total",
     status: "Status",
     flags: "Flags",
+    uploaded: "Uploaded",
+    without: {
+      in_review: "No flags",
+      pending: "Waiting for the reading",
+      failed: "Upload it again",
+      approved: "—",
+      rejected: "—",
+    },
     late: "This is taking longer than normal. Try uploading it again.",
     empty: "There are no invoices yet.",
     noneWithStatus: "No invoices have this status.",
@@ -86,6 +95,15 @@ export const en: Texts = {
     currency: "Currency",
     bank_account: "Bank account",
   },
+  evidence: {
+    previous: "Last approved",
+    current: "This invoice",
+    typical: "Usual amount",
+    other: "Received before",
+    times: (times) => `(${times} times the usual)`,
+  },
+  waiting: (review, flagged, amounts) =>
+    `To review: ${review}. With flags: ${flagged}${amounts && `, for ${amounts}`}.`,
   reason: {
     same_number: "This supplier already sent an invoice with the same number.",
     same_amount_and_date: "This supplier already sent an invoice with the same total and date, under another number.",

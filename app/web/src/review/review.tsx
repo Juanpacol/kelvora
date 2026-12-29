@@ -8,6 +8,7 @@ import { formatMoment } from "../texts/format.ts";
 import { useLanguage } from "../texts/language.tsx";
 import { CorrectionForm } from "./correction-form.tsx";
 import { DecisionForm } from "./decision-form.tsx";
+import { Evidence } from "./evidence.tsx";
 import { Changes, Fields } from "./fields.tsx";
 import { FlagReason } from "./flag-reason.tsx";
 import type { FormProps, OutdatedCode } from "./send.ts";
@@ -127,6 +128,7 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
               {flags.map((flag, index) => (
                 <li key={index}>
                   <FlagReason flag={flag} />
+                  <Evidence api={api} flag={flag} data={data} />
                 </li>
               ))}
             </ul>
@@ -159,7 +161,7 @@ function Pdf({ url }: { url?: string | null }) {
   const [first] = useState(url);
   // Hides the page thumbnails, so the page is larger.
   return first ? (
-    <iframe src={`${first}#navpanes=0`} title={texts.review.pdf} />
+    <iframe src={`${first}#navpanes=0&view=FitH`} title={texts.review.pdf} />
   ) : (
     <p className="empty">
       <FileText size={20} strokeWidth={1.5} aria-hidden />
