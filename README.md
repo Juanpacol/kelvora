@@ -68,6 +68,14 @@ aws cloudformation describe-stacks --region us-east-1 --stack-name Kelvora | jq 
 npm run dev -- --mode aws
 ```
 
+Run both together
+
+This starts the API with sample invoices and the web app that uses it. Ctrl+C stops both. An upload fails here, because there is no real storage.
+
+```
+scripts/dev.sh
+```
+
 Run the tests
 
 The web and infrastructure tests need Node 24 or newer. None of these commands touch AWS.
