@@ -35,6 +35,18 @@ git switch -c AB-12-add-invoice-upload
 
 Merge small and often. Rebase on main every day.
 
+Second phase
+
+Blocks 8 to 12 start after the end-to-end check. They are listed by impact and are done in order, by one person. The rules about owners below are for the first phase.
+
+```
+08-evals
+09-business-and-demo
+10-improve-reading
+11-local-model
+12-integration
+```
+
 Who owns what
 
 ```
