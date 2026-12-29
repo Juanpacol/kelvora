@@ -4,8 +4,18 @@ version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
-[dev-dependencies]
+[dependencies]
+kelvora-application.workspace = true
 kelvora-domain.workspace = true
-chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+async-trait = "0.1.92"
+aws-config = { version = "1.15.0", features = ["behavior-version-latest"] }
+aws-sdk-ssm = "1"
+base64 = "0.22.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+
+[dev-dependencies]
+axum = "0.8.9"
+chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
+tokio = { version = "1.55.0", features = ["macros", "rt", "net", "time"] }

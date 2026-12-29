@@ -10,7 +10,9 @@ The project is in progress. This section says what works today.
 
 The API runs on a laptop with sample invoices. It can list invoices, show one, create an upload, correct a misread field and record the decision of an analyst. Every correction and decision keeps who made it and when.
 
-The code that processes an uploaded invoice is written and tested. It checks the data, runs the three fraud rules and saves the result. The worker calls it when a file arrives, but the worker cannot run yet without the real services.
+The code that processes an uploaded invoice is written and tested. It checks the data, runs the three fraud rules and saves the result. The worker calls it when a file arrives, but the worker is not connected to the real services yet.
+
+The code that reads an invoice with Muse Spark is written and was tested with all the sample PDFs. Nothing in AWS uses it yet.
 
 The first flags you see are part of the sample data. When you correct an invoice, the real rules run.
 
@@ -26,7 +28,7 @@ You can also upload a PDF of your own and see it before you send it. With the sa
 
 The web app can also use the API in AWS, with the Cognito login. The full flow there is not tested with a real user yet.
 
-Still missing: reading invoices with a model and the deploy of the worker.
+Still missing: the deploy of the worker, so uploaded invoices are not read yet.
 
 Run the API
 
