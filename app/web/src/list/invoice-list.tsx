@@ -1,6 +1,9 @@
+import { FileText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { type Api, ApiError, type ErrorCode, type InvoiceStatus, type InvoiceSummary } from "../api/api.ts";
 import { ErrorMessage } from "../error-message.tsx";
+import { FlagBadge } from "../flag-badge.tsx";
+import { Loading } from "../loading.tsx";
 import { invoiceLink } from "../route.ts";
 import { formatMoney } from "../texts/format.ts";
 import { useLanguage } from "../texts/language.tsx";
@@ -23,12 +26,14 @@ export function InvoiceList({ api, status, onFilter }: Props) {
       <h2 id="invoices">{texts.list.title}</h2>
       <fieldset className="filter">
         <legend>{texts.list.filter}</legend>
-        {FILTERS.map((option) => (
-          <label key={option ?? "all"}>
-            <input type="radio" name="status" checked={option === status} onChange={() => onFilter(option)} />
-            <span>{option ? texts.status[option] : texts.list.all}</span>
-          </label>
-        ))}
+        <div className="tabs">
+          {FILTERS.map((option) => (
+            <label key={option ?? "all"}>
+              <input type="radio" name="status" checked={option === status} onChange={() => onFilter(option)} />
+              <span>{option ? texts.status[option] : texts.list.all}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
       {/* The key starts again on each filter, so old rows never show under a new one. */}
       <Invoices key={status ?? "all"} api={api} status={status} />
@@ -43,8 +48,13 @@ function Invoices({ api, status }: { api: Api; status?: InvoiceStatus }) {
   return (
     <>
       {error && <ErrorMessage code={error} onRetry={retry} />}
-      {!error && !invoices && <p role="status">{texts.loading}</p>}
-      {invoices?.length === 0 && <p className="empty">{status ? texts.list.noneWithStatus : texts.list.empty}</p>}
+      {!error && !invoices && <Loading />}
+      {invoices?.length === 0 && (
+        <p className="empty">
+          <FileText size={20} strokeWidth={1.5} aria-hidden />
+          {status ? texts.list.noneWithStatus : texts.list.empty}
+        </p>
+      )}
       {invoices && invoices.length > 0 && (
         <table>
           <thead>
@@ -84,9 +94,7 @@ function Row({ invoice }: { invoice: InvoiceSummary }) {
       </td>
       <td className="flags">
         {invoice.flags.map((flag, index) => (
-          <span key={index} className="flag">
-            {texts.flag[flag.type]}
-          </span>
+          <FlagBadge key={index} type={flag.type} />
         ))}
       </td>
     </tr>

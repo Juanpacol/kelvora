@@ -1,3 +1,4 @@
+import { FileUp } from "lucide-react";
 import { type ChangeEvent, useEffect, useState } from "react";
 import { type Api, ApiError, type ErrorCode } from "../api/api.ts";
 import { useLanguage } from "../texts/language.tsx";
@@ -35,7 +36,7 @@ export function Upload({ api, onUploaded }: { api: Api; onUploaded: () => void }
   }
 
   return (
-    <section className="upload" aria-labelledby="upload">
+    <section className="card upload" aria-labelledby="upload">
       <h2 id="upload">{texts.upload.title}</h2>
       {file ? (
         <Preview api={api} file={file} onSent={finish} onCancel={() => setFile(undefined)} />
@@ -43,7 +44,10 @@ export function Upload({ api, onUploaded }: { api: Api; onUploaded: () => void }
         <>
           <label className="choose">
             <input type="file" accept="application/pdf" aria-describedby="limits" onChange={choose} />
-            <span>{texts.upload.choose}</span>
+            <span>
+              <FileUp size={16} strokeWidth={1.5} aria-hidden />
+              {texts.upload.choose}
+            </span>
           </label>
           <p id="limits" className="limits">
             {texts.upload.limits}

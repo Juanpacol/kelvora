@@ -2,6 +2,7 @@ import type { User, UserManager } from "oidc-client-ts";
 import { type ReactNode, useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
 import { Header } from "../header.tsx";
+import { Loading } from "../loading.tsx";
 import { useLanguage } from "../texts/language.tsx";
 
 /** Shows the app only to a person who logged in. */
@@ -36,15 +37,15 @@ function Gate({ children }: { children: ReactNode }) {
       <Header />
       <main>
         {isLoading ? (
-          <p role="status">{texts.loading}</p>
+          <Loading />
         ) : (
-          <>
+          <section className="card login">
             <h2>{texts.login.title}</h2>
             {error ? <p role="alert">{texts.login.failed}</p> : <p>{wasIn ? texts.login.ended : texts.login.intro}</p>}
             <button type="button" className="main" onClick={logIn}>
               {texts.login.button}
             </button>
-          </>
+          </section>
         )}
       </main>
     </>

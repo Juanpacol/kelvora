@@ -5,6 +5,9 @@ import { type Language, useLanguage } from "../texts/language.tsx";
 const FIELDS = ["supplier_name", "supplier_tax_id", "invoice_number", "issue_date", "total", "bank_account"] as const;
 
 type Field = (typeof FIELDS)[number];
+/** Read character by character, so they use the monospace font. */
+const CODES: Field[] = ["invoice_number", "bank_account"];
+
 type Corrections = InvoiceDetail["corrections"];
 
 /** Marks each corrected field with what the model read and who changed it. */
@@ -27,7 +30,9 @@ export function Fields({ data, corrections }: { data: InvoiceData; corrections: 
         <div key={field}>
           <dt>{texts.field[field]}</dt>
           <dd>
-            {show(language, data, field) ?? texts.review.noAccount}
+            <span className={CODES.includes(field) && data[field] ? "code" : undefined}>
+              {show(language, data, field) ?? texts.review.noAccount}
+            </span>
             {mark(field) && <p className="mark">{mark(field)}</p>}
           </dd>
         </div>
