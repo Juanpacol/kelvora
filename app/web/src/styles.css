@@ -232,7 +232,7 @@ textarea:focus,
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 /* The preview of the PDF needs the whole row. */
@@ -252,7 +252,139 @@ textarea:focus,
   line-height: 1.6;
 }
 
-.intro h2 {
+.overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* As wide as its text. */
+.summary {
+  min-width: 12rem;
+}
+
+.chart {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-direction: column;
+}
+
+.chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.chart-head h2 {
+  margin: 0;
+}
+
+.chart-head label,
+.chart-total {
+  color: var(--text-secondary);
+}
+
+.chart-total {
+  margin: 0.25rem 0 1rem;
+}
+
+.bars {
+  display: flex;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.bars li {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The space on top is for the value of the highest bar. */
+.plot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 9rem;
+  padding-top: 1.5rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.value {
+  height: 1.5rem;
+  margin-top: -1.5rem;
+  font-weight: 600;
+}
+
+.bar {
+  width: 1.5rem;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--brand-primary);
+  transition:
+    height 200ms var(--ease),
+    background-color 200ms var(--ease);
+}
+
+.name {
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.other .bar {
+  background: var(--border-default);
+}
+
+.other .value {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.tip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  display: none;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-default);
+  border-radius: 0.5rem;
+  background: var(--bg-surface-elevated);
+  box-shadow: var(--shadow-control);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.bars li:hover .tip {
+  display: block;
+}
+
+.summary dl div {
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+}
+
+.summary dl div:last-child {
+  border-bottom: 0;
+}
+
+.summary dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.intro h2,
+.overview h2 {
   font-size: 1.5rem;
   line-height: 1.25;
 }
@@ -270,7 +402,7 @@ textarea:focus,
   color: var(--status-danger-text);
 }
 
-.upload .limits {
+.limits {
   color: var(--text-secondary);
   font-size: 0.8125rem;
 }
@@ -694,6 +826,15 @@ textarea {
     flex-basis: 100%;
   }
 
+  .summary,
+  .chart {
+    flex-basis: 100%;
+  }
+
+  .name {
+    font-size: 0.6875rem;
+  }
+
   thead {
     position: absolute;
     width: 1px;
@@ -748,8 +889,12 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.tip) {
     transform: none !important;
+  }
+
+  .bar {
+    transition: none;
   }
 
   .skeleton span {

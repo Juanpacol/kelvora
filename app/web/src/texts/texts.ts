@@ -4,6 +4,13 @@ import type { DuplicateReason, ErrorCode, FailureReason, Flag, InvoiceData, Invo
 export interface Texts {
   language: string;
   theme: { dark: string; light: string };
+  summary: { title: string; newest: (count: number) => string; failed: string };
+  chart: {
+    title: string;
+    filter: string;
+    total: (total: number) => string;
+    share: (count: number, total: number, percent: string) => string;
+  };
   about: { title: string; purpose: string };
   loading: string;
   retry: string;
