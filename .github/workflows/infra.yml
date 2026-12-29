@@ -47,8 +47,10 @@ jobs:
       # The next jobs use this same file.
       - uses: actions/upload-artifact@v7
         with:
-          name: api
-          path: app/backend/target/lambda/kelvora-api/bootstrap.zip
+          name: lambdas
+          path: |
+            app/backend/target/lambda/kelvora-api/bootstrap.zip
+            app/backend/target/lambda/kelvora-worker/bootstrap.zip
           if-no-files-found: error
           retention-days: 1
 
@@ -68,8 +70,8 @@ jobs:
       - run: npm ci
       - uses: actions/download-artifact@v8
         with:
-          name: api
-          path: app/backend/target/lambda/kelvora-api
+          name: lambdas
+          path: app/backend/target/lambda
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/kelvora-github-diff
@@ -103,8 +105,8 @@ jobs:
         working-directory: app/backend
       - uses: actions/download-artifact@v8
         with:
-          name: api
-          path: app/backend/target/lambda/kelvora-api
+          name: lambdas
+          path: app/backend/target/lambda
       - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/kelvora-github-deploy

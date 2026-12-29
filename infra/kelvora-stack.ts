@@ -16,6 +16,7 @@ import {
 import { CfnCluster } from "aws-cdk-lib/aws-dsql";
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { Architecture, type Code, Function, Runtime } from "aws-cdk-lib/aws-lambda";
+import { SqsEventSource } from "aws-cdk-lib/aws-lambda-event-sources";
 import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 import { BlockPublicAccess, Bucket, EventType, HttpMethods } from "aws-cdk-lib/aws-s3";
 import { SqsDestination } from "aws-cdk-lib/aws-s3-notifications";
@@ -25,6 +26,9 @@ import type { Construct } from "constructs";
 
 // The web app on a developer's computer.
 const LOCAL_WEB = "http://localhost:5173";
+
+// A person saves the Muse Spark key here by hand, as a SecureString.
+const MUSE_SPARK_KEY_PARAM = "/kelvora/muse-spark-key";
 
 // Every login address in the region must be different, so it ends in random
 // characters. Changing it changes the address of the login page.
@@ -67,6 +71,7 @@ export function webHeaders(region: string): string {
 
 interface KelvoraProps extends StackProps {
   apiCode: Code;
+  workerCode: Code;
 }
 
 export class KelvoraStack extends Stack {
@@ -173,6 +178,40 @@ export class KelvoraStack extends Stack {
     api.addToRolePolicy(
       new PolicyStatement({ actions: ["dsql:DbConnectAdmin"], resources: [database.attrResourceArn] }),
     );
+
+    const worker = new Function(this, "Worker", {
+      code: props.workerCode,
+      handler: "bootstrap",
+      runtime: Runtime.PROVIDED_AL2023,
+      architecture: Architecture.ARM_64,
+      memorySize: 512,
+      timeout: Duration.minutes(3),
+      environment: {
+        DSQL_ENDPOINT: database.attrEndpoint,
+        INVOICE_BUCKET: invoices.bucketName,
+        MUSE_SPARK_KEY_PARAM,
+      },
+      logGroup: new LogGroup(this, "WorkerLogs", {
+        retention: RetentionDays.ONE_MONTH,
+        removalPolicy: RemovalPolicy.DESTROY,
+      }),
+    });
+    worker.addToRolePolicy(
+      new PolicyStatement({ actions: ["s3:GetObject"], resources: [invoices.arnForObjects("invoices/*")] }),
+    );
+    // Without it, S3 answers that access is denied when a file is missing.
+    worker.addToRolePolicy(new PolicyStatement({ actions: ["s3:ListBucket"], resources: [invoices.bucketArn] }));
+    worker.addToRolePolicy(
+      new PolicyStatement({
+        actions: ["ssm:GetParameter"],
+        resources: [this.formatArn({ service: "ssm", resource: `parameter${MUSE_SPARK_KEY_PARAM}` })],
+      }),
+    );
+    worker.addToRolePolicy(
+      new PolicyStatement({ actions: ["dsql:DbConnectAdmin"], resources: [database.attrResourceArn] }),
+    );
+    // Two at a time, so a large batch does not raise the cost quickly.
+    worker.addEventSource(new SqsEventSource(pending, { batchSize: 1, maxConcurrency: 2 }));
 
     // API Gateway checks the token, so a call without one never starts the function.
     const gateway = new HttpApi(this, "Gateway", {

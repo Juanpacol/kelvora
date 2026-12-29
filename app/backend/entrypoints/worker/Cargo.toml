@@ -7,9 +7,14 @@ publish.workspace = true
 [dependencies]
 kelvora-application.workspace = true
 kelvora-domain.workspace = true
+kelvora-dsql.workspace = true
+kelvora-muse-spark = { path = "../../infrastructure/muse_spark" }
+kelvora-s3.workspace = true
+lambda_runtime = "1.5.1"
 aws_lambda_events = { version = "1.2.2", default-features = false, features = ["sqs"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
 tracing = "0.1.45"
 tracing-subscriber = { version = "0.3.24", features = ["json"] }
 uuid = "1.30.0"
