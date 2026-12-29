@@ -27,3 +27,8 @@ export function formatMoment(language: Language, moment: string): string {
 export function formatPercent(language: Language, share: number): string {
   return new Intl.NumberFormat(language, { style: "percent" }).format(share);
 }
+
+/** The day of a moment, without the time, in the time zone of the person. */
+export function formatDay(language: Language, moment: string): string {
+  return new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(new Date(moment));
+}

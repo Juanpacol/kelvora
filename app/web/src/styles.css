@@ -1,19 +1,18 @@
 :root {
-  --bg-canvas: light-dark(#faf9f4, #121714);
-  --bg-surface: light-dark(#fdfcf9, #181f1b);
-  --bg-surface-elevated: light-dark(#ffffff, #1f2823);
-  --bg-subtle: light-dark(#f3f1e9, #242e28);
-  --border-default: light-dark(#d6d3c8, #2e3a33);
-  --border-subtle: light-dark(#e6e3da, #25302a);
-  --text-primary: light-dark(#18221d, #f0efe9);
-  --text-secondary: light-dark(#4e5a53, #b2bdb6);
-  /* Not the #7a857e and #7e8c84 of the design guide, which fail its own AA rule. */
-  --text-muted: light-dark(#5f6962, #8f9c95);
-  --text-on-brand: #faf9f4;
-  --text-link: light-dark(#0f5132, #8cb89a);
-  --brand-primary: light-dark(#0f5132, #1d6b46);
-  --brand-primary-hover: light-dark(#0b3d26, #247d53);
-  --brand-soft: light-dark(#b7d9c1, #8cb89a);
+  --bg-canvas: light-dark(#ffffff, #0a0a0a);
+  --bg-surface: light-dark(#f5f5f5, #171717);
+  --bg-surface-elevated: light-dark(#ffffff, #262626);
+  --bg-subtle: light-dark(#eeeeee, #262626);
+  --border-default: light-dark(#e5e5e5, #333333);
+  --border-subtle: light-dark(#e5e5e5, #2a2a2a);
+  --text-primary: light-dark(#0a0a0a, #fafafa);
+  --text-secondary: light-dark(#525252, #c4c4c4);
+  --text-muted: light-dark(#666666, #a3a3a3);
+  --text-on-brand: #ffffff;
+  --text-link: light-dark(#1d4ed8, #8ab4ff);
+  --brand-primary: light-dark(oklch(54.6% 0.245 262.881), oklch(54.6% 0.245 262.881));
+  --brand-primary-hover: light-dark(#1d4ed8, #3b74f0);
+  --brand-soft: light-dark(#16a34a, #4ade80);
   --status-warning-text: light-dark(#7a5316, #dfb974);
   --status-warning-bg: light-dark(#f6edd9, #2e2618);
   --status-warning-border: light-dark(#e3cfa3, #4d4028);
@@ -22,12 +21,12 @@
   --status-danger-border: light-dark(#e2c1bd, #543331);
   --status-danger-solid: #842e28;
   --status-neutral-text: light-dark(#4e5a53, #b2bdb6);
-  --focus-halo: 0 0 0 3px light-dark(rgba(15, 81, 50, 0.12), rgba(140, 184, 154, 0.2));
+  --focus-halo: 0 0 0 3px light-dark(rgba(37, 99, 235, 0.15), rgba(138, 180, 255, 0.25));
   --shadow-card: 0 4px 20px -2px light-dark(rgba(24, 34, 29, 0.045), transparent), 0 1px 3px light-dark(rgba(24, 34, 29, 0.03), transparent);
   --shadow-control: 0 2px 8px light-dark(rgba(24, 34, 29, 0.06), transparent);
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: "Plus Jakarta Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --serif: "Inter Variable", system-ui, sans-serif;
+  --sans: "Inter Variable", system-ui, sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light dark;
   color: var(--text-primary);
@@ -146,7 +145,7 @@ button,
   color: var(--text-primary);
   background: var(--bg-surface-elevated);
   box-shadow: var(--shadow-control);
-  font: 500 1rem/1.25 var(--serif);
+  font: 500 0.875rem/1.25 var(--sans);
   cursor: pointer;
   transition:
     background-color 150ms var(--ease),
@@ -900,4 +899,337 @@ textarea {
   .skeleton span {
     animation: none;
   }
+}
+
+/* Headings, cards and movement taken from the portfolio of the project. */
+h1,
+h2 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+}
+
+.card {
+  border-color: transparent;
+  border-radius: 2rem;
+  box-shadow: none;
+}
+
+table {
+  border-radius: 1.5rem;
+  box-shadow: none;
+}
+
+.card .notice {
+  border-color: transparent;
+  background: var(--bg-surface-elevated);
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.summary dl div,
+.summary dl div:last-child {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--bg-surface-elevated);
+}
+
+.summary dd {
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-align: left;
+}
+
+.reasons li {
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--bg-surface-elevated);
+}
+
+.reasons p {
+  margin: 0.5rem 0 0;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--bg-surface-elevated);
+  content: counter(step);
+  font-weight: 600;
+  place-items: center;
+}
+
+.steps li[aria-current="step"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.steps li[aria-current="step"]::before {
+  color: var(--text-on-brand);
+  background: var(--brand-primary);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.card,
+table,
+.filter {
+  animation: appear 0.5s cubic-bezier(0.44, 0, 0.56, 1) backwards;
+}
+
+.overview .card {
+  animation-delay: 0.08s;
+}
+
+.filter,
+table {
+  animation-delay: 0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  table,
+  .filter {
+    animation: none;
+  }
+}
+
+/* Buttons as in the portfolio: flat pills, with no border and no shadow. */
+button,
+.choose span {
+  padding: 0.75rem 1.5rem;
+  border-color: transparent;
+  background: var(--bg-subtle);
+  box-shadow: none;
+}
+
+.card button {
+  background: var(--bg-surface-elevated);
+}
+
+button:hover:enabled {
+  background: var(--border-default);
+}
+
+.icon {
+  padding: 0;
+}
+
+.card .main,
+.main,
+.choose span {
+  background: var(--brand-primary);
+}
+
+.card .main:hover:enabled,
+.main:hover:enabled,
+.choose:hover span {
+  border-color: transparent;
+  background: var(--brand-primary);
+  opacity: 0.85;
+  transform: none;
+}
+
+.card .danger,
+.card .danger:hover:enabled {
+  border-color: var(--status-danger-border);
+  background: var(--status-danger-bg);
+}
+
+.card .danger.final,
+.card .danger.final:hover:enabled {
+  border-color: var(--status-danger-solid);
+  background: var(--status-danger-solid);
+}
+
+/* The header scrolls away with the page, so it never covers the invoices. */
+.segmented {
+  display: flex;
+  padding: 0.25rem;
+  border: 1px solid var(--border-default);
+  border-radius: 9999px;
+}
+
+.segmented button {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: 0.75rem;
+}
+
+.segmented button[aria-pressed="true"],
+.segmented button[aria-pressed="true"]:hover:enabled {
+  color: var(--bg-canvas);
+  background: var(--text-primary);
+}
+
+/* The purpose of the app as a large title in two tones. */
+.intro {
+  flex-direction: column;
+  align-items: center;
+  margin: 2.5rem 0;
+  text-align: center;
+}
+
+.about {
+  order: -1;
+  flex: none;
+  padding: 0;
+  background: none;
+}
+
+.about.card h2 {
+  max-width: 18ch;
+  margin: 0 auto 0.75rem;
+  text-wrap: balance;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.about p {
+  max-width: 36rem;
+  margin: 0 auto;
+  text-wrap: balance;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+.intro .upload {
+  flex: none;
+  min-width: min(100%, 28rem);
+}
+
+.upload:has(iframe) {
+  width: 100%;
+}
+
+.upload .steps {
+  justify-content: center;
+}
+
+/* The PDF gets the space. The buttons go first, so nobody scrolls to send. */
+.upload:has(iframe) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 56rem;
+}
+
+.upload iframe {
+  order: 1;
+  height: 80vh;
+  margin-top: 1rem;
+}
+
+.review iframe {
+  height: 80vh;
+}
+
+@media (min-width: 64rem) {
+  .review {
+    grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr);
+  }
+
+  /* The PDF stays in view while the analyst reads the data beside it. */
+  .review > iframe {
+    position: sticky;
+    top: 1rem;
+    height: calc(100vh - 2rem);
+  }
+}
+
+.compare {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.compare div {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 0;
+  padding: 0;
+}
+
+mark {
+  border-radius: 0.2rem;
+  color: var(--status-warning-text);
+  background: var(--status-warning-bg);
+  font-weight: 700;
+}
+
+.waiting {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.none {
+  color: var(--text-muted);
+}
+
+.uploaded {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+td {
+  vertical-align: middle;
+}
+
+@media (max-width: 44rem) {
+  .uploaded {
+    grid-column: 1 / -1;
+  }
+
+  td:has(> .none) {
+    display: none;
+  }
+}
+
+.flag {
+  white-space: nowrap;
 }

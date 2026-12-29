@@ -24,6 +24,7 @@ export interface Texts {
     logOut: string;
   };
   upload: {
+    steps: string[];
     title: string;
     choose: string;
     limits: string;
@@ -45,6 +46,9 @@ export interface Texts {
     status: string;
     flags: string;
     late: string;
+    uploaded: string;
+    /** Takes the place of the flags when there is none. */
+    without: Record<InvoiceStatus, string>;
     empty: string;
     noneWithStatus: string;
   };
@@ -66,6 +70,10 @@ export interface Texts {
     noPdf: string;
   };
   field: Record<keyof InvoiceData | "currency", string>;
+  /** The values behind a flag, side by side. */
+  evidence: { previous: string; current: string; typical: string; other: string; times: (times: string) => string };
+  /** Over the list: what waits for the analyst. */
+  waiting: (review: number, flagged: number, amounts: string) => string;
   /** Why an invoice has a flag. */
   reason: Record<DuplicateReason, string> & {
     seeOther: string;

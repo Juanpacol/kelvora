@@ -36,7 +36,7 @@ test("the switch changes the texts and the app remembers it", async () => {
   open(["en"]);
   expect(await screen.findByText(/Possible duplicate/)).toBeTruthy();
 
-  await userEvent.selectOptions(screen.getByLabelText("Language"), "Español");
+  await userEvent.click(screen.getByRole("button", { name: "Español" }));
   expect(screen.getByText(/Posible duplicado/)).toBeTruthy();
   expect(screen.queryByText(/Possible duplicate/)).toBeNull();
   expect(document.documentElement.lang).toBe("es");

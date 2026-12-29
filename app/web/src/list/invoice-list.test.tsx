@@ -39,7 +39,7 @@ test("a row shows the supplier, number, total, status and flags", async () => {
   open();
   const row = (await screen.findByText("P2026/001")).closest("tr")!;
   const cells = within(row).getAllByRole("cell").map((cell) => cell.textContent);
-  expect(cells).toEqual(["Suministros Puente Imaginario S.L.", "P2026/001", "€242.00", "To review", "Possible duplicate"]);
+  expect(cells).toEqual(["Suministros Puente Imaginario S.L.", "P2026/001", expect.stringMatching(/\d{4}/), "€242.00", "To review", "Possible duplicate"]);
 });
 
 test("an invoice without a supplier shows its file name", async () => {
@@ -111,4 +111,15 @@ test.each([
   await wait(6_000);
   expect(list).toHaveBeenCalledTimes(calls);
   expect(screen.queryByText(/longer than normal/) !== null).toBe(late);
+});
+
+test("the flagged invoices to review come first, with their sum", async () => {
+  render(
+    <LanguageProvider>
+      <List api={fakeApi()} />
+    </LanguageProvider>,
+  );
+  expect(await screen.findByText("To review: 4. With flags: 3, for €1,736.71.")).toBeTruthy();
+  const rows = screen.getAllByRole("row").slice(1, 5);
+  expect(rows.map((row) => /Unusual|changed|duplicate/.test(row.textContent ?? ""))).toEqual([true, true, true, false]);
 });

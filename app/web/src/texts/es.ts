@@ -18,7 +18,7 @@ export const es: Texts = {
     share: (count, total, percent) => `${count} de ${total} (${percent})`,
   },
   about: {
-    title: "Qué hace Kelvora",
+    title: "Revisa cada factura antes de pagar.",
     purpose:
       "Lee las facturas de tus proveedores y te avisa si una parece duplicada, trae una cuenta bancaria nueva o tiene un monto inusual. La decisión siempre es tuya.",
   },
@@ -32,6 +32,7 @@ export const es: Texts = {
   },
   upload: {
     title: "Subir una factura",
+    steps: ["Elegir", "Revisar", "Enviar"],
     choose: "Elegir un PDF",
     limits: "Hasta 10 MB. Lo verás antes de enviarlo.",
     notPdf: "Este archivo no es un PDF.",
@@ -51,6 +52,14 @@ export const es: Texts = {
     total: "Total",
     status: "Estado",
     flags: "Alertas",
+    uploaded: "Subida",
+    without: {
+      in_review: "Sin alertas",
+      pending: "Esperando la lectura",
+      failed: "Súbela otra vez",
+      approved: "—",
+      rejected: "—",
+    },
     late: "Está tardando más de lo normal. Intenta subirla otra vez.",
     empty: "Todavía no hay facturas.",
     noneWithStatus: "No hay facturas con este estado.",
@@ -86,6 +95,15 @@ export const es: Texts = {
     currency: "Moneda",
     bank_account: "Cuenta bancaria",
   },
+  evidence: {
+    previous: "Última aprobada",
+    current: "Esta factura",
+    typical: "Monto habitual",
+    other: "Recibida antes",
+    times: (times) => `(${times} veces lo habitual)`,
+  },
+  waiting: (review, flagged, amounts) =>
+    `Por revisar: ${review}. Con alertas: ${flagged}${amounts && `, por ${amounts}`}.`,
   reason: {
     same_number: "Este proveedor ya envió una factura con el mismo número.",
     same_amount_and_date: "Este proveedor ya envió una factura con el mismo total y la misma fecha, con otro número.",
