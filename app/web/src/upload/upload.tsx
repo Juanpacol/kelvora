@@ -104,7 +104,7 @@ function Preview({ api, file, onSent, onCancel }: PreviewProps) {
   return (
     <>
       <p className="file-name">{file.name}</p>
-      {url && <iframe src={`${url}#navpanes=0&view=FitH`} title={texts.upload.preview} />}
+      {url && <iframe src={url} title={texts.upload.preview} />}
       {error && (
         <p role="alert">
           {texts.upload.failed} {texts.error[error]}
