@@ -6,6 +6,11 @@ export const es: Texts = {
   loading: "Cargando",
   retry: "Intentar de nuevo",
   cancel: "Cancelar",
+  about: {
+    title: "Qué hace Kelvora",
+    purpose:
+      "Lee las facturas de tus proveedores y te avisa si una parece duplicada, trae una cuenta bancaria nueva o tiene un monto inusual. La decisión siempre es tuya.",
+  },
   login: {
     title: "Iniciar sesión",
     intro: "Inicia sesión para ver las facturas de tu equipo.",

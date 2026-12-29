@@ -4,6 +4,7 @@ import type { DuplicateReason, ErrorCode, FailureReason, Flag, InvoiceData, Invo
 export interface Texts {
   language: string;
   theme: { dark: string; light: string };
+  about: { title: string; purpose: string };
   loading: string;
   retry: string;
   cancel: string;

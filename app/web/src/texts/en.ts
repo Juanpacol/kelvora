@@ -6,6 +6,11 @@ export const en: Texts = {
   loading: "Loading",
   retry: "Try again",
   cancel: "Cancel",
+  about: {
+    title: "What Kelvora does",
+    purpose:
+      "It reads the invoices of your suppliers and warns you if one looks like a duplicate, comes with a new bank account or has an unusual amount. The decision is always yours.",
+  },
   login: {
     title: "Log in",
     intro: "Log in to see the invoices of your team.",
