@@ -18,7 +18,7 @@ In AWS there is private storage for the PDFs, a queue, an empty database, a logi
 
 The code that saves invoices in that database and PDFs in that storage is written and tested on real AWS services. So is the command that creates the tables. The API in AWS checks the login and uses both. Each deploy also updates the tables.
 
-The web app shows the list of sample invoices in Spanish or English, with their status and flags. It has a status filter and refreshes by itself while an invoice is being read. It follows the light or dark mode of the computer, and a button changes it.
+The web app shows the list of sample invoices in Spanish or English, with their status and flags. It has a status filter and a count of the invoices in each status, with a bar chart, and it refreshes by itself while an invoice is being read. It follows the light or dark mode of the computer, and a button changes it.
 
 Open an invoice to see its data, its PDF and the reason of each flag, correct a misread field, and approve or reject it. The sample invoices have no PDF yet.
 

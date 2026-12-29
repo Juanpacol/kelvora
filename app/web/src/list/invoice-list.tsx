@@ -102,7 +102,7 @@ function Row({ invoice }: { invoice: InvoiceSummary }) {
 }
 
 /** Loads the list, and again every few seconds while an invoice is being read. */
-function useInvoices(api: Api, status?: InvoiceStatus) {
+export function useInvoices(api: Api, status?: InvoiceStatus) {
   const [invoices, setInvoices] = useState<InvoiceSummary[]>();
   const [error, setError] = useState<ErrorCode>();
   const [attempt, setAttempt] = useState(0);

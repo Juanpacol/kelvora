@@ -22,3 +22,8 @@ export function formatDate(language: Language, date: string): string {
 export function formatMoment(language: Language, moment: string): string {
   return new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(moment));
 }
+
+/** A share between 0 and 1. */
+export function formatPercent(language: Language, share: number): string {
+  return new Intl.NumberFormat(language, { style: "percent" }).format(share);
+}

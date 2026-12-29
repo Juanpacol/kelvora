@@ -6,6 +6,17 @@ export const es: Texts = {
   loading: "Cargando",
   retry: "Intentar de nuevo",
   cancel: "Cancelar",
+  summary: {
+    title: "Resumen",
+    newest: (count) => `Solo las ${count} facturas más recientes.`,
+    failed: "No se pudo cargar el resumen.",
+  },
+  chart: {
+    title: "Facturas por estado",
+    filter: "Destacar",
+    total: (total) => `Total: ${total}`,
+    share: (count, total, percent) => `${count} de ${total} (${percent})`,
+  },
   about: {
     title: "Qué hace Kelvora",
     purpose:

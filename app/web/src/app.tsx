@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Api, InvoiceStatus } from "./api/api.ts";
 import { Header } from "./header.tsx";
 import { InvoiceList } from "./list/invoice-list.tsx";
+import { Summary } from "./list/summary.tsx";
 import { Review } from "./review/review.tsx";
 import { useOpenInvoice } from "./route.ts";
 import { useLanguage } from "./texts/language.tsx";
@@ -31,8 +32,9 @@ export function App({ api, onLogOut }: { api: Api; onLogOut?: () => void }) {
               <Upload api={api} onUploaded={showUploaded} />
               <About />
             </div>
-            {/* The key loads the list again after an upload. */}
-            <InvoiceList key={uploads} api={api} status={status} onFilter={setStatus} />
+            {/* The keys load both again after an upload. */}
+            <Summary key={`summary-${uploads}`} api={api} />
+            <InvoiceList key={`list-${uploads}`} api={api} status={status} onFilter={setStatus} />
           </>
         )}
       </main>
