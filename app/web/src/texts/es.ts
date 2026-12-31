@@ -95,6 +95,25 @@ export const es: Texts = {
     currency: "Moneda",
     bank_account: "Cuenta bancaria",
   },
+  advice: {
+    title: "Qué hacer",
+    duplicate: "Compara las dos facturas. Si es la misma, rechaza esta.",
+    bank_account_change:
+      "No pagues todavía. Llama al proveedor a un número que ya tenías, no a uno impreso en esta factura, y confirma la cuenta nueva.",
+    unusual_amount: "Pregunta a quien hizo el pedido si este monto era de esperar.",
+  },
+  verify: {
+    confirm: "Confirmé la cuenta nueva con el proveedor",
+    how: "¿Cómo la confirmaste?",
+    saved: (how) => `Cuenta nueva confirmada: ${how}.`,
+  },
+  history: {
+    title: "Historial",
+    uploaded: "Subida",
+    corrected: (analyst, fields) => `Corregida por ${analyst}: ${fields}`,
+    approved: (analyst) => `Decisión: aprobada, por ${analyst}`,
+    rejected: (analyst) => `Decisión: rechazada, por ${analyst}`,
+  },
   evidence: {
     previous: "Última aprobada",
     current: "Esta factura",

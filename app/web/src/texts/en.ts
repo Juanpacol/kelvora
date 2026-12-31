@@ -95,6 +95,25 @@ export const en: Texts = {
     currency: "Currency",
     bank_account: "Bank account",
   },
+  advice: {
+    title: "What to do",
+    duplicate: "Compare both invoices. If it is the same one, reject this one.",
+    bank_account_change:
+      "Do not pay yet. Call the supplier on a number you already had, not one printed on this invoice, and confirm the new account.",
+    unusual_amount: "Ask whoever ordered it whether this amount is expected.",
+  },
+  verify: {
+    confirm: "I confirmed the new account with the supplier",
+    how: "How did you confirm it?",
+    saved: (how) => `New account confirmed: ${how}.`,
+  },
+  history: {
+    title: "History",
+    uploaded: "Uploaded",
+    corrected: (analyst, fields) => `Corrected by ${analyst}: ${fields}`,
+    approved: (analyst) => `Decision: approved, by ${analyst}`,
+    rejected: (analyst) => `Decision: rejected, by ${analyst}`,
+  },
   evidence: {
     previous: "Last approved",
     current: "This invoice",

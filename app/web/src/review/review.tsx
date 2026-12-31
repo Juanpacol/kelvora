@@ -10,6 +10,7 @@ import { CorrectionForm } from "./correction-form.tsx";
 import { DecisionForm } from "./decision-form.tsx";
 import { Evidence } from "./evidence.tsx";
 import { Changes, Fields } from "./fields.tsx";
+import { History } from "./history.tsx";
 import { FlagReason } from "./flag-reason.tsx";
 import type { FormProps, OutdatedCode } from "./send.ts";
 
@@ -129,6 +130,11 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
                 <li key={index}>
                   <FlagReason flag={flag} />
                   <Evidence api={api} flag={flag} data={data} />
+                  {status === "in_review" && (
+                    <p className="advice">
+                      <strong>{texts.advice.title}:</strong> {texts.advice[flag.type]}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -146,9 +152,10 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
             <button type="button" className="edit" onClick={() => setEditing(true)}>
               {texts.correction.edit}
             </button>
-            <DecisionForm api={api} {...form} />
+            <DecisionForm api={api} {...form} newAccount={flags.some((flag) => flag.type === "bank_account_change")} />
           </>
         )}
+        <History invoice={invoice} />
       </div>
       {status !== "pending" && <Pdf url={invoice.pdf_url} />}
     </div>

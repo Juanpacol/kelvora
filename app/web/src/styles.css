@@ -1233,3 +1233,41 @@ td {
 .flag {
   white-space: nowrap;
 }
+
+/* What to do about a flag, and what happened to the invoice. */
+.advice {
+  border-left: 3px solid currentColor;
+  padding-left: 0.75rem;
+}
+
+label.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+}
+
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.35rem;
+}
+
+.notice input[type="text"] {
+  display: block;
+  width: 100%;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #8886;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
