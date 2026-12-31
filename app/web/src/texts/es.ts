@@ -6,17 +6,6 @@ export const es: Texts = {
   loading: "Cargando",
   retry: "Intentar de nuevo",
   cancel: "Cancelar",
-  summary: {
-    title: "Resumen",
-    newest: (count) => `Solo las ${count} facturas más recientes.`,
-    failed: "No se pudo cargar el resumen.",
-  },
-  chart: {
-    title: "Facturas por estado",
-    filter: "Destacar",
-    total: (total) => `Total: ${total}`,
-    share: (count, total, percent) => `${count} de ${total} (${percent})`,
-  },
   about: {
     title: "Revisa cada factura antes de pagar.",
     purpose:
@@ -47,6 +36,9 @@ export const es: Texts = {
     title: "Facturas",
     filter: "Mostrar",
     all: "Todas",
+    flagged: "Con alertas",
+    why: "Por qué",
+    newest: (count) => `Solo las ${count} facturas más nuevas.`,
     supplier: "Proveedor",
     number: "Número",
     total: "Total",
@@ -95,6 +87,14 @@ export const es: Texts = {
     currency: "Moneda",
     bank_account: "Cuenta bancaria",
   },
+  why: {
+    same_number: "Mismo número que una anterior",
+    same_amount_and_date: "Mismo total y fecha que una anterior",
+    account: (end) => `Antes terminaba en ${end}`,
+    amount: (times) => `${times} veces lo habitual`,
+  },
+  next: "Siguiente con alertas",
+  position: (number, total) => `${number} de ${total} con alertas`,
   advice: {
     title: "Qué hacer",
     duplicate: "Compara las dos facturas. Si es la misma, rechaza esta.",

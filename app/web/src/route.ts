@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 /** The address keeps the open invoice, so the back button and shared links work. */
 export function invoiceLink(id: string): string {
@@ -14,6 +15,14 @@ export function useOpenInvoice(): string | undefined {
 }
 
 function subscribe(onChange: () => void) {
-  addEventListener("hashchange", onChange);
-  return () => removeEventListener("hashchange", onChange);
+  // Browsers without view transitions, and people who asked for less movement, change at once.
+  const change = () => {
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onChange();
+    } else {
+      document.startViewTransition(() => flushSync(onChange));
+    }
+  };
+  addEventListener("hashchange", change);
+  return () => removeEventListener("hashchange", change);
 }

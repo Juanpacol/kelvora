@@ -40,6 +40,9 @@ function Gate({ children }: { children: ReactNode }) {
           <Loading />
         ) : (
           <section className="card login">
+            <p className="purpose">
+              <strong>{texts.about.title}</strong> {texts.about.purpose}
+            </p>
             <h2>{texts.login.title}</h2>
             {error ? <p role="alert">{texts.login.failed}</p> : <p>{wasIn ? texts.login.ended : texts.login.intro}</p>}
             <button type="button" className="main" onClick={logIn}>

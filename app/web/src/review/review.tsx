@@ -11,6 +11,7 @@ import { DecisionForm } from "./decision-form.tsx";
 import { Evidence } from "./evidence.tsx";
 import { Changes, Fields } from "./fields.tsx";
 import { History } from "./history.tsx";
+import { Queue } from "./queue.tsx";
 import { FlagReason } from "./flag-reason.tsx";
 import type { FormProps, OutdatedCode } from "./send.ts";
 
@@ -43,10 +44,13 @@ export function Review({ api, id }: { api: Api; id: string }) {
 
   return (
     <section aria-labelledby="review">
-      <a href={LIST_LINK} className="back">
-        <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
-        {texts.review.back}
-      </a>
+      <div className="review-top">
+        <a href={LIST_LINK} className="back">
+          <ArrowLeft size={16} strokeWidth={1.5} aria-hidden />
+          {texts.review.back}
+        </a>
+        <Queue api={api} id={id} />
+      </div>
       <h2 id="review" ref={title} tabIndex={-1}>
         {texts.review.title}
       </h2>
@@ -138,21 +142,18 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
                 </li>
               ))}
             </ul>
+            {form && !editing && <DecisionForm api={api} {...form} newAccount={flags.some((flag) => flag.type === "bank_account_change")} />}
             <h3>{texts.review.data}</h3>
             {form && editing ? (
               <CorrectionForm api={api} {...form} onClose={() => setEditing(false)} />
             ) : (
               <Fields data={data} corrections={corrections} />
             )}
-          </>
-        )}
-        {/* Nobody decides while there are changes that are not saved. */}
-        {form && !editing && (
-          <>
-            <button type="button" className="edit" onClick={() => setEditing(true)}>
-              {texts.correction.edit}
-            </button>
-            <DecisionForm api={api} {...form} newAccount={flags.some((flag) => flag.type === "bank_account_change")} />
+            {form && !editing && (
+              <button type="button" className="edit" onClick={() => setEditing(true)}>
+                {texts.correction.edit}
+              </button>
+            )}
           </>
         )}
         <History invoice={invoice} />
