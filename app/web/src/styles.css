@@ -1,17 +1,17 @@
 :root {
-  --bg-canvas: light-dark(#ffffff, #0a0a0a);
-  --bg-surface: light-dark(#f5f5f5, #171717);
-  --bg-surface-elevated: light-dark(#ffffff, #262626);
-  --bg-subtle: light-dark(#eeeeee, #262626);
-  --border-default: light-dark(#e5e5e5, #333333);
-  --border-subtle: light-dark(#e5e5e5, #2a2a2a);
-  --text-primary: light-dark(#0a0a0a, #fafafa);
-  --text-secondary: light-dark(#525252, #c4c4c4);
-  --text-muted: light-dark(#666666, #a3a3a3);
+  --bg-canvas: light-dark(#faf8f3, #121316);
+  --bg-surface: light-dark(#f1ede4, #1a1c21);
+  --bg-surface-elevated: light-dark(#fffdf9, #24272e);
+  --bg-subtle: light-dark(#eae5da, #22252b);
+  --border-default: light-dark(#ddd6c7, #343841);
+  --border-subtle: light-dark(#e6e0d3, #2b2e36);
+  --text-primary: light-dark(#1d1b18, #f3f0e9);
+  --text-secondary: light-dark(#55514a, #c9c4b8);
+  --text-muted: light-dark(#6b665c, #a29d91);
   --text-on-brand: #ffffff;
-  --text-link: light-dark(#1d4ed8, #8ab4ff);
-  --brand-primary: light-dark(oklch(54.6% 0.245 262.881), oklch(54.6% 0.245 262.881));
-  --brand-primary-hover: light-dark(#1d4ed8, #3b74f0);
+  --text-link: light-dark(#1f3c70, #9db7ee);
+  --brand-primary: light-dark(#16294a, #3d5a96);
+  --brand-primary-hover: light-dark(#22396a, #4a69a8);
   --brand-soft: light-dark(#16a34a, #4ade80);
   --status-warning-text: light-dark(#7a5316, #dfb974);
   --status-warning-bg: light-dark(#f6edd9, #2e2618);
@@ -1270,4 +1270,207 @@ label.check {
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+/* The corporate palette with the soft shapes and movement of the portfolio. */
+.filter span b {
+  margin-left: 0.25rem;
+  opacity: 0.7;
+}
+
+/* Uploading is one line until a file is chosen. */
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.upload h2,
+.upload p,
+.upload p:last-child {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.upload .steps,
+.upload:not(:has(iframe)) h2 {
+  display: none;
+}
+
+.upload:has(iframe) {
+  flex-direction: column;
+  max-width: none;
+}
+
+.upload iframe {
+  order: 1;
+  height: 80vh;
+}
+
+.why p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.queue {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.purpose {
+  color: var(--text-secondary);
+}
+
+/* The PDF on the left and large, the decision on the right. */
+@media (min-width: 64rem) {
+  .review {
+    grid-template-columns: minmax(0, 3fr) minmax(21rem, 2fr);
+  }
+
+  .review > .card {
+    order: 2;
+  }
+}
+
+@media (max-width: 44rem) {
+  .why {
+    grid-column: 1 / -1;
+  }
+
+  .why:not(:has(p)) {
+    display: none;
+  }
+}
+
+/* A large title in two tones, as in the portfolio. */
+.hero {
+  margin: 2rem auto 1.75rem;
+  text-align: center;
+}
+
+.hero h2 {
+  max-width: 20ch;
+  margin: 0 auto 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero p {
+  max-width: 36rem;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.125rem;
+  text-wrap: balance;
+}
+
+.upload {
+  justify-content: center;
+  border-radius: 2rem;
+}
+
+/* The same soft curve for everything that moves. */
+.hero,
+.upload,
+.waiting,
+.filter,
+table,
+tbody tr,
+.review > .card,
+.review > iframe,
+.review > .empty,
+.reasons li {
+  animation: appear 0.6s var(--ease) backwards;
+}
+
+.upload {
+  animation-delay: 0.08s;
+}
+
+.waiting,
+.filter {
+  animation-delay: 0.14s;
+}
+
+table {
+  animation-delay: 0.2s;
+}
+
+tbody tr:nth-child(1) {
+  animation-delay: 0.24s;
+}
+
+tbody tr:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+tbody tr:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+tbody tr:nth-child(n + 4) {
+  animation-delay: 0.42s;
+}
+
+.reasons li,
+.review > iframe,
+.review > .empty {
+  animation-delay: 0.12s;
+}
+
+button,
+.choose span,
+.filter span,
+a,
+tbody tr {
+  transition:
+    background-color 250ms var(--ease),
+    color 250ms var(--ease),
+    opacity 250ms var(--ease),
+    transform 250ms var(--ease);
+}
+
+button:hover:enabled,
+.choose:hover span {
+  transform: scale(1.03);
+}
+
+button:active:enabled,
+.choose:active span {
+  transform: scale(0.97);
+}
+
+/* The list and an invoice cross-fade into each other. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .upload,
+  .waiting,
+  .filter,
+  table,
+  tbody tr,
+  .review > .card,
+  .review > iframe,
+  .review > .empty,
+  .reasons li {
+    animation: none;
+  }
 }

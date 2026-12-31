@@ -6,17 +6,6 @@ export const en: Texts = {
   loading: "Loading",
   retry: "Try again",
   cancel: "Cancel",
-  summary: {
-    title: "Summary",
-    newest: (count) => `Only the newest ${count} invoices.`,
-    failed: "The summary did not load.",
-  },
-  chart: {
-    title: "Invoices by status",
-    filter: "Highlight",
-    total: (total) => `Total: ${total}`,
-    share: (count, total, percent) => `${count} of ${total} (${percent})`,
-  },
   about: {
     title: "Check every invoice before you pay.",
     purpose:
@@ -47,6 +36,9 @@ export const en: Texts = {
     title: "Invoices",
     filter: "Show",
     all: "All",
+    flagged: "With flags",
+    why: "Why",
+    newest: (count) => `Only the newest ${count} invoices.`,
     supplier: "Supplier",
     number: "Number",
     total: "Total",
@@ -95,6 +87,14 @@ export const en: Texts = {
     currency: "Currency",
     bank_account: "Bank account",
   },
+  why: {
+    same_number: "Same number as an earlier one",
+    same_amount_and_date: "Same total and date as an earlier one",
+    account: (end) => `Before, it ended in ${end}`,
+    amount: (times) => `${times} times the usual`,
+  },
+  next: "Next with flags",
+  position: (number, total) => `${number} of ${total} with flags`,
   advice: {
     title: "What to do",
     duplicate: "Compare both invoices. If it is the same one, reject this one.",

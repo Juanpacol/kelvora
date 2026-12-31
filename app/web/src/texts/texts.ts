@@ -4,13 +4,6 @@ import type { DuplicateReason, ErrorCode, FailureReason, Flag, InvoiceData, Invo
 export interface Texts {
   language: string;
   theme: { dark: string; light: string };
-  summary: { title: string; newest: (count: number) => string; failed: string };
-  chart: {
-    title: string;
-    filter: string;
-    total: (total: number) => string;
-    share: (count: number, total: number, percent: string) => string;
-  };
   about: { title: string; purpose: string };
   loading: string;
   retry: string;
@@ -40,6 +33,9 @@ export interface Texts {
     title: string;
     filter: string;
     all: string;
+    flagged: string;
+    why: string;
+    newest: (count: number) => string;
     supplier: string;
     number: string;
     total: string;
@@ -71,6 +67,10 @@ export interface Texts {
   };
   field: Record<keyof InvoiceData | "currency", string>;
   /** The values behind a flag, side by side. */
+  /** A flag in a few words, for the list. */
+  why: Record<DuplicateReason, string> & { account: (end: string) => string; amount: (times: string) => string };
+  next: string;
+  position: (number: number, total: number) => string;
   /** What the analyst should do about each flag. */
   advice: { title: string } & Record<Flag["type"], string>;
   verify: { confirm: string; how: string; saved: (how: string) => string };

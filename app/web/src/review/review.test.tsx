@@ -237,10 +237,10 @@ test("the invoice text is never read as HTML", async () => {
 test("the filter is the same after going back to the list", async () => {
   open(CLEAN);
   await userEvent.click(await screen.findByRole("link", { name: "Back to the list" }));
-  await userEvent.click(await screen.findByRole("radio", { name: "Rejected" }));
+  await userEvent.click(await screen.findByRole("radio", { name: /^Rejected/ }));
   await userEvent.click(await screen.findByRole("link", { name: "Pretend Cleaning Services Ltd" }));
   await userEvent.click(await screen.findByRole("link", { name: "Back to the list" }));
-  await waitFor(() => expect(screen.getByRole<HTMLInputElement>("radio", { name: "Rejected" }).checked).toBe(true));
+  await waitFor(() => expect(screen.getByRole<HTMLInputElement>("radio", { name: /^Rejected/ }).checked).toBe(true));
 });
 
 test.each([

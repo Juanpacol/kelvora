@@ -3,10 +3,10 @@ import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { type Api, ApiError, type InvoiceStatus, type InvoiceSummary } from "../api/api.ts";
+import { type Api, ApiError, type InvoiceSummary } from "../api/api.ts";
 import { fakeApi } from "../api/fake.ts";
 import { LanguageProvider } from "../texts/language.tsx";
-import { InvoiceList } from "./invoice-list.tsx";
+import { InvoiceList, type View } from "./invoice-list.tsx";
 
 beforeEach(() => localStorage.setItem("kelvora-language", "en"));
 afterEach(() => {
@@ -15,8 +15,8 @@ afterEach(() => {
 });
 
 function List({ api }: { api: Api }) {
-  const [status, setStatus] = useState<InvoiceStatus>();
-  return <InvoiceList api={api} status={status} onFilter={setStatus} />;
+  const [view, setView] = useState<View>();
+  return <InvoiceList api={api} view={view} onView={setView} />;
 }
 
 function open(listInvoices: Api["listInvoices"] = fakeApi().listInvoices) {
@@ -39,30 +39,31 @@ test("a row shows the supplier, number, total, status and flags", async () => {
   open();
   const row = (await screen.findByText("P2026/001")).closest("tr")!;
   const cells = within(row).getAllByRole("cell").map((cell) => cell.textContent);
-  expect(cells).toEqual(["Suministros Puente Imaginario S.L.", "P2026/001", expect.stringMatching(/\d{4}/), "€242.00", "To review", "Possible duplicate"]);
+  expect(cells).toEqual(["Suministros Puente Imaginario S.L.", "P2026/001", "Possible duplicate", "Same number as an earlier one", "€242.00", "To review", expect.stringMatching(/\d{4}/)]);
 });
 
 test("an invoice without a supplier shows its file name", async () => {
   open();
-  expect(await screen.findByText("invoice-7.pdf")).toBeTruthy();
+  await userEvent.click(await screen.findByRole("radio", { name: /^All/ }));
+  expect(screen.getByText("invoice-7.pdf")).toBeTruthy();
 });
 
 test("the filter shows only one status", async () => {
   open();
   await screen.findByRole("table");
-  await userEvent.click(screen.getByRole("radio", { name: "Rejected" }));
+  await userEvent.click(screen.getByRole("radio", { name: /^Rejected/ }));
   await screen.findByRole("table");
   expect(screen.getAllByRole("row")).toHaveLength(2);
   expect(screen.getByText("7702")).toBeTruthy();
 });
 
-test("a slow answer for an old filter is ignored", async () => {
-  let answerAll = (_: InvoiceSummary[]) => {};
-  open((status) => (status ? Promise.resolve([]) : new Promise((resolve) => (answerAll = resolve))));
-  await userEvent.click(screen.getByRole("radio", { name: "Approved" }));
-  await act(async () => answerAll([pending(1)]));
-  expect(screen.queryByText("new.pdf")).toBeNull();
-  expect(screen.getByText("No invoices have this status.")).toBeTruthy();
+test("the list starts with the flagged invoices", async () => {
+  open();
+  await screen.findByRole("table");
+  expect(screen.getByRole<HTMLInputElement>("radio", { name: "With flags 3" }).checked).toBe(true);
+  expect(screen.getAllByRole("row")).toHaveLength(4);
+  await userEvent.click(screen.getByRole("radio", { name: "Approved 1" }));
+  expect(screen.getAllByRole("row")).toHaveLength(2);
 });
 
 test("an empty list says that there are no invoices", async () => {
@@ -120,6 +121,7 @@ test("the flagged invoices to review come first, with their sum", async () => {
     </LanguageProvider>,
   );
   expect(await screen.findByText("To review: 4. With flags: 3, for €1,736.71.")).toBeTruthy();
+  await userEvent.click(screen.getByRole("radio", { name: /^All/ }));
   const rows = screen.getAllByRole("row").slice(1, 5);
   expect(rows.map((row) => /Unusual|changed|duplicate/.test(row.textContent ?? ""))).toEqual([true, true, true, false]);
 });
