@@ -4,6 +4,16 @@ Kelvora helps a company check supplier invoices before paying them. It reads eac
 
 It looks for three things: duplicate invoices, a change of bank account and unusual amounts. It is a demo in Spanish and English, and all its data is invented.
 
+The case study says what problem it solves, what was measured and what it cannot do yet.
+
+https://github.com/Juanpacol/kelvora/blob/main/docs/case-study.md
+
+Two screenshots with sample data show the list of invoices and a change of bank account.
+
+https://github.com/Juanpacol/kelvora/blob/main/docs/screenshots/invoice-list.png
+
+https://github.com/Juanpacol/kelvora/blob/main/docs/screenshots/bank-account-change.png
+
 Status
 
 The project is in progress. This section says what works today.
@@ -14,7 +24,7 @@ The worker in AWS processes each uploaded invoice. It reads it with Muse Spark, 
 
 The first flags you see are part of the sample data. When you correct an invoice, the real rules run.
 
-In AWS there is private storage for the PDFs, a queue, an empty database, a login with Cognito, the API and the web app on Amplify. Each merge to main that changes the app or the infrastructure deploys it. Two alarms can send an email when an invoice fails or the API has server errors.
+In AWS there is private storage for the PDFs, a queue, a database, a login with Cognito, the API and the web app on Amplify. Each merge to main that changes the app or the infrastructure deploys it. Two alarms can send an email when an invoice fails or the API has server errors.
 
 The code that saves invoices in that database and PDFs in that storage is written and tested on real AWS services. So is the command that creates the tables. The API in AWS checks the login and uses both. Each deploy also updates the tables.
 
