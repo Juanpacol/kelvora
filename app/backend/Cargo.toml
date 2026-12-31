@@ -8,6 +8,7 @@ members = [
     "infrastructure/dsql",
     "infrastructure/s3",
     "infrastructure/muse_spark",
+    "infrastructure/ollama",
     "entrypoints/api",
     "entrypoints/worker",
 ]

@@ -41,7 +41,24 @@ These invoices have no tax ID, so 19 of those fields only check that the reader 
 
 To measure a folder outside the repository, put a JSON file next to each PDF and set EVAL_FOLDER to the folder.
 
-Run it again
+A local model
+
+Could the invoices stay inside a company? qwen3.5:9b was measured on 2026-12-31 with Ollama on a laptop with an Apple M5 and 16 GB, on the same files as above. Each page was sent as an image.
+
+The twelve invoices and their copies: 308 of 336 fields, against 331 with Muse Spark. Original 82 of 84, scan 77, poor 75 and photo 74.
+
+The four harder invoices: 22 of 28 fields, against 27. The 19 invoices of InvoiceBenchmark: 128 of 133, against 133. Each file took between 10 and 13 seconds, about twice as long, with no price per call.
+
+What the local model got wrong
+
+Most errors add or drop a digit in a long run in a tax ID or a bank account. Each would raise a false flag or create a second supplier.
+
+On the two page invoice it took the total before the withholding and missed the account and the tax ID. One total was read as 273.3244 instead of 273324.40, and one scan lost the supplier, total and currency.
+
+It is not ready to replace Muse Spark here. An analyst would have to correct far more fields. A larger model, or sharper page images, could do better and was not tried.
+
+The prompt is the same except that it names the fields, because Ollama ignores the schema when thinking is off. The Muse Spark numbers are from 2026-12-29.
+
 
 The script needs Python with Pillow, and pdftoppm from poppler. The last command calls the real API and needs MUSE_SPARK_API_KEY.
 
@@ -49,4 +66,10 @@ The script needs Python with Pillow, and pdftoppm from poppler. The last command
 python3 scripts/make-eval-set.py
 cd app/backend
 cargo test -p kelvora-muse-spark evaluation_report -- --ignored --nocapture
+```
+
+To measure a local model, start Ollama, download it and add its name. No API key is needed.
+
+```
+OLLAMA_MODEL=qwen3.5:9b cargo test -p kelvora-muse-spark evaluation_report -- --ignored --nocapture
 ```
