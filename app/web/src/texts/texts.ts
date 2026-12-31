@@ -71,6 +71,16 @@ export interface Texts {
   };
   field: Record<keyof InvoiceData | "currency", string>;
   /** The values behind a flag, side by side. */
+  /** What the analyst should do about each flag. */
+  advice: { title: string } & Record<Flag["type"], string>;
+  verify: { confirm: string; how: string; saved: (how: string) => string };
+  history: {
+    title: string;
+    uploaded: string;
+    corrected: (analyst: string, fields: string) => string;
+    approved: (analyst: string) => string;
+    rejected: (analyst: string) => string;
+  };
   evidence: { previous: string; current: string; typical: string; other: string; times: (times: string) => string };
   /** Over the list: what waits for the analyst. */
   waiting: (review: number, flagged: number, amounts: string) => string;

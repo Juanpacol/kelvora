@@ -251,3 +251,26 @@ test.each([
   open(number);
   expect(await screen.findByText(text)).toBeTruthy();
 });
+
+test("a new account is approved only after it was confirmed", async () => {
+  const api = open(NEW_ACCOUNT);
+  const decide = vi.spyOn(api, "decideInvoice");
+  await click("Approve");
+  await click("Yes, approve");
+  expect(decide).not.toHaveBeenCalled();
+
+  await userEvent.click(screen.getByLabelText("I confirmed the new account with the supplier"));
+  await userEvent.type(screen.getByLabelText("How did you confirm it?"), "By phone");
+  await click("Yes, approve");
+  expect(await screen.findByText("New account confirmed: By phone.")).toBeTruthy();
+});
+
+test("the flag says what to do and the history says what happened", async () => {
+  open(NEW_ACCOUNT);
+  expect(await screen.findByText(/Do not pay yet/)).toBeTruthy();
+  expect(screen.getByText("Uploaded")).toBeTruthy();
+  await click("Reject");
+  await click("Yes, reject");
+  expect(await screen.findByText("Decision: rejected, by local-analyst")).toBeTruthy();
+  expect(screen.queryByText(/Do not pay yet/)).toBeNull();
+});
