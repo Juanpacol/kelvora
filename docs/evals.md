@@ -41,7 +41,7 @@ These invoices have no tax ID, so 19 of those fields only check that the reader 
 
 To measure a folder outside the repository, put a JSON file next to each PDF and set EVAL_FOLDER to the folder.
 
-A local model
+A local model, first run
 
 Could the invoices stay inside a company? qwen3.5:9b was measured on 2026-12-31 with Ollama on a laptop with an Apple M5 and 16 GB, on the same files as above. Each page was sent as an image.
 
