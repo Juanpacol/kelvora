@@ -34,6 +34,8 @@ Four harder invoices gave 27 of 28 fields. The reader left out the routing numbe
 
 19 invoices made by others, from InvoiceBenchmark, gave 133 of 133 fields. They have no tax ID, so Kelvora would mark them as failed.
 
+A local model got 458 of 497 fields on all these files, against 491 with Muse Spark, and took about twice as long. It ran on a laptop, so nothing left the machine.
+
 The check in AWS
 
 The full flow ran on the deployed app. The three rules raised their flags, a file that is not an invoice was marked as failed, and a correction ran the rules again.
@@ -44,7 +46,7 @@ Limits
 
 The invoices are invented and most are clean PDF files. The scans and photos are made by a script. Accuracy with real invoices is unknown.
 
-Each PDF is sent to Muse Spark, a service of Meta. A company that cannot send its invoices outside would need another reader. A local model has not been tried.
+Each PDF is sent to Muse Spark, a service of Meta. A company that cannot send its invoices outside would need another reader.
 
 There are no roles, one user can approve alone, and nothing checks a new bank account with the supplier. Credit notes are not supported.
 
@@ -52,4 +54,4 @@ This is not ready for real payments. The database access and the single environm
 
 What comes next
 
-Talk to a person who pays invoices and correct the problem described above. Then measure with varied digits and real layouts, and compare with a model that runs on a laptop.
+Talk to a person who pays invoices and correct the problem described above. Then measure with varied digits and real layouts, and try a larger local model.

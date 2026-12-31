@@ -1,0 +1,13 @@
+[package]
+name = "kelvora-ollama"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+kelvora-application.workspace = true
+kelvora-domain.workspace = true
+async-trait = "0.1.92"
+base64 = "0.22.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["json"] }
+serde_json = "1.0.157"

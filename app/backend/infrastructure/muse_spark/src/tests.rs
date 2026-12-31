@@ -170,11 +170,17 @@ fn comparable(field: &str, value: Option<&str>) -> Option<String> {
 
 /// Prints how well the originals and the hard copies are read. The copies are
 /// made with scripts/make-eval-set.py. It does not fail when a field is wrong.
+/// OLLAMA_MODEL measures a local model instead of Muse Spark.
 #[tokio::test]
-#[ignore = "calls the real API with MUSE_SPARK_API_KEY"]
+#[ignore = "calls a model: MUSE_SPARK_API_KEY or OLLAMA_MODEL"]
 async fn evaluation_report() {
-    let key = std::env::var("MUSE_SPARK_API_KEY").expect("MUSE_SPARK_API_KEY is not set");
-    let reader = MuseSparkReader::new(BASE_URL, key, TIMEOUT).unwrap();
+    let reader: Box<dyn InvoiceReader> = match std::env::var("OLLAMA_MODEL") {
+        Ok(model) => Box::new(kelvora_ollama::OllamaReader::new(model).unwrap()),
+        Err(_) => {
+            let key = std::env::var("MUSE_SPARK_API_KEY").expect("MUSE_SPARK_API_KEY is not set");
+            Box::new(MuseSparkReader::new(BASE_URL, key, TIMEOUT).unwrap())
+        }
+    };
     let folder = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../../fixtures");
     // EVAL_FOLDER adds a folder outside the repository, with a JSON next to each PDF.
     let extra = std::env::var("EVAL_FOLDER").map(PathBuf::from).ok();
@@ -211,7 +217,13 @@ async fn evaluation_report() {
         let start = std::time::Instant::now();
         let result = reader.read(&fs::read(&path).unwrap()).await;
         let seconds = start.elapsed().as_secs_f64();
-        let total = totals.entry(kind.to_owned()).or_insert((0, 0, 0.0, 0));
+        // The harder invoices and those of EVAL_FOLDER are counted apart.
+        let group = match path.parent() {
+            Some(parent) if parent.ends_with("complex") => "complex",
+            parent if parent == extra.as_deref() => "other folder",
+            _ => kind,
+        };
+        let total = totals.entry(group.to_owned()).or_insert((0, 0, 0.0, 0));
         total.1 += FIELDS.len();
         total.2 += seconds;
         let (got, info) = match result {

@@ -17,5 +17,6 @@ serde_json = "1.0.157"
 
 [dev-dependencies]
 axum = "0.8.9"
+kelvora-ollama = { path = "../ollama" }
 chrono = { version = "0.4.46", default-features = false, features = ["clock"] }
 tokio = { version = "1.55.0", features = ["macros", "rt", "net", "time"] }
