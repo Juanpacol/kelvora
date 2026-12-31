@@ -34,7 +34,7 @@ Four harder invoices gave 27 of 28 fields. The reader left out the routing numbe
 
 19 invoices made by others, from InvoiceBenchmark, gave 133 of 133 fields. They have no tax ID, so Kelvora would mark them as failed.
 
-A local model got 458 of 497 fields on all these files, against 491 with Muse Spark, and took about twice as long. It ran on a laptop, so nothing left the machine.
+A local model got 480 of 497 fields on all these files, against 491 with Muse Spark, and most files took more than 30 seconds. It ran on a laptop, so nothing left the machine.
 
 The check in AWS
 
