@@ -59,6 +59,19 @@ It is not ready to replace Muse Spark here. An analyst would have to correct far
 
 The prompt is the same except that it names the fields, because Ollama ignores the schema when thinking is off. The Muse Spark numbers are from 2026-12-29.
 
+A local model, second run
+
+The only change was sharper page images, 200 dots per inch instead of 110. It was measured on 2026-12-31 on the same files and laptop.
+
+All files together: 480 of 497 fields, against 458 in the first run and 491 with Muse Spark.
+
+The twelve invoices and their copies: 326 of 336. The four harder invoices: 24 of 28. InvoiceBenchmark: 130 of 133. Most files took between 31 and 38 seconds, about three times as long as in the first run.
+
+Most lost digits were reading problems, fixed by the sharper images. What is left is mainly the invoice with very long runs of zeros, and the two page invoice, where it takes the total before the withholding and misses the account.
+
+Sharper images also broke three fields of InvoiceBenchmark that were right before: a total, a currency and a bank account. A change has to be measured on all the files, not only on those that failed.
+
+Run it again
 
 The script needs Python with Pillow, and pdftoppm from poppler. The last command calls the real API and needs MUSE_SPARK_API_KEY.
 
