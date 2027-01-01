@@ -21,5 +21,7 @@ test.each([
   );
   expect(screen.getByRole("heading", { level: 2, name: title })).toBeTruthy();
   expect(screen.getByText(new RegExp(limit))).toBeTruthy();
+  // The invoice steps and the way of working are drawn as flows.
+  expect(document.querySelectorAll("ol.flow")).toHaveLength(2);
   expect(screen.getByRole("img").getAttribute("src")).toContain("architecture");
 });

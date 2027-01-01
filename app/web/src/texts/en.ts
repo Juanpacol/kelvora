@@ -28,6 +28,7 @@ export const en: Texts = {
     sections: [
       {
         title: "One invoice, step by step",
+        flow: true,
         items: [
           ["Upload", "The PDF goes to private storage and waits in a queue."],
           ["Read", "A model reads the supplier, number, date, total and bank account."],
@@ -60,6 +61,16 @@ export const en: Texts = {
           ["Sharper pages", "The local model read much better, but three fields that were right became wrong."],
           ["Amounts in pesos", "Totals without cents were not marked on the PDF. A test over 81 invoices found it."],
           ["The demo", "Showing the sample PDFs meant letting the app frame its own pages."],
+        ],
+      },
+      {
+        title: "How we worked",
+        flow: true,
+        items: [
+          ["Story", "Work is organized as user stories in Azure Boards, which close by themselves on merge."],
+          ["Pull request", "Each change goes in a branch and a pull request. Nothing is written straight to the main branch."],
+          ["Checks", "GitHub runs the backend and web tests and a security scan."],
+          ["Deploy", "On merge, GitHub Actions publishes to AWS with CDK, with no stored AWS keys."],
         ],
       },
     ],

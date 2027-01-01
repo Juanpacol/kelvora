@@ -23,7 +23,8 @@ export interface Texts {
     back: string;
     title: string;
     problem: string;
-    sections: { title: string; intro?: string; items: [string, string][] }[];
+    /** A flow section is drawn as numbered steps joined by arrows. */
+    sections: { title: string; intro?: string; flow?: boolean; items: [string, string][] }[];
     diagram: { title: string; alt: string };
     code: string;
     numbers: string;
