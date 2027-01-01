@@ -28,6 +28,7 @@ export const es: Texts = {
     sections: [
       {
         title: "Una factura, paso a paso",
+        flow: true,
         items: [
           ["Subir", "El PDF va a un almacenamiento privado y espera en una cola."],
           ["Leer", "Un modelo lee el proveedor, el número, la fecha, el total y la cuenta."],
@@ -60,6 +61,16 @@ export const es: Texts = {
           ["Páginas más nítidas", "El modelo local leyó mucho mejor, pero tres campos que estaban bien quedaron mal."],
           ["Montos en pesos", "Los totales sin centavos no se marcaban en el PDF. Lo encontró una prueba con 81 facturas."],
           ["La demo", "Mostrar los PDF de ejemplo obligó a permitir que la app enmarque sus propias páginas."],
+        ],
+      },
+      {
+        title: "Cómo trabajamos",
+        flow: true,
+        items: [
+          ["Historia", "El trabajo se organiza en historias de usuario en Azure Boards, que se cierran solas al unir el cambio."],
+          ["Pull request", "Cada cambio va en una rama y un pull request. Nada se escribe directo en la rama principal."],
+          ["Revisiones", "GitHub corre las pruebas del backend y de la web y un análisis de seguridad."],
+          ["Despliegue", "Al unir, GitHub Actions publica en AWS con CDK, sin claves de AWS guardadas."],
         ],
       },
     ],

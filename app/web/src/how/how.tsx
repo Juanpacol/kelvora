@@ -19,7 +19,7 @@ export function How() {
           <section key={section.title}>
             <h3>{section.title}</h3>
             {section.intro && <p>{section.intro}</p>}
-            <ol>
+            <ol className={section.flow ? "flow" : undefined}>
               {section.items.map(([name, text]) => (
                 <li key={name} className="card">
                   <strong>{name}</strong>

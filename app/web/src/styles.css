@@ -1610,6 +1610,53 @@ button:active:enabled,
   list-style: none;
 }
 
+.how .flow {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  counter-reset: step;
+}
+
+.how .flow li {
+  position: relative;
+  counter-increment: step;
+}
+
+.how .flow li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.how .flow li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 50%;
+  right: -1rem;
+  transform: translate(50%, -50%);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+}
+
+@media (max-width: 52rem) {
+  .how .flow {
+    grid-template-columns: 1fr;
+  }
+
+  .how .flow li:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: 50%;
+    bottom: -1rem;
+    transform: translate(50%, 50%);
+  }
+}
+
 .how li strong {
   display: block;
   margin-bottom: 0.5rem;
