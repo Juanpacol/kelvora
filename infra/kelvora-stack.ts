@@ -49,13 +49,15 @@ export function webHeaders(region: string): string {
   ];
   const policy = [
     "default-src 'self'",
-    `connect-src ${calls.join(" ")}`,
+    // 'self' is for the sample PDFs of the demo, which the web app serves.
+    `connect-src 'self' ${calls.join(" ")}`,
     // The PDF before and after the upload.
-    `frame-src blob: ${storage}`,
+    `frame-src 'self' blob: ${storage}`,
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
-    "frame-ancestors 'none'",
+    // Only the web app itself can frame its pages and sample PDFs.
+    "frame-ancestors 'self'",
   ];
   return `customHeaders:
   - pattern: '**/*'

@@ -63,3 +63,15 @@ test("an error is shown in the chosen language", async () => {
   open(["es"], api);
   expect((await screen.findByRole("alert")).textContent).toBe("Tu sesión terminó. Inicia sesión otra vez.");
 });
+
+test("the demo says it uses sample data and has no upload", async () => {
+  vi.spyOn(navigator, "languages", "get").mockReturnValue(["en"]);
+  render(
+    <LanguageProvider>
+      <App api={fakeApi()} demo />
+    </LanguageProvider>,
+  );
+  expect(await screen.findByText(/Possible duplicate/)).toBeTruthy();
+  expect(screen.getByRole("note").textContent).toContain("No AI reads anything here");
+  expect(screen.queryByText("Upload an invoice")).toBeNull();
+});

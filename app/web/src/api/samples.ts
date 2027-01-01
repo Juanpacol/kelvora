@@ -12,7 +12,7 @@ export function sampleInvoices(): InvoiceDetail[] {
   const approved = sample(1, 200, {
     pdf_url: approvedPdf,
     status: "approved",
-    data: office("P-2026-001", 24_200),
+    data: { ...office("P-2026-001", 24_200), issue_date: "2026-01-15" },
     decision: { outcome: "approved", analyst: "ana", note: "Checked by phone", decided_at: hoursAgo(190) },
   });
   const duplicate = sample(2, 48, {
@@ -29,7 +29,7 @@ export function sampleInvoices(): InvoiceDetail[] {
   const unusual = sample(4, 26, {
     pdf_url: unusualPdf,
     status: "in_review",
-    data: office("P-2026-007", 123_456),
+    data: { ...office("P-2026-007", 123_456), issue_date: "2026-06-22" },
     flags: [{ type: "unusual_amount", median: { minor_units: 24_805, currency: "EUR" } }],
   });
   const misread = { ...cleaning(), supplier_name: "Pretend Cleaning Servces" };

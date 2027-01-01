@@ -19,6 +19,11 @@ export const en: Texts = {
     button: "Log in",
     logOut: "Log out",
   },
+  demo: {
+    open: "Try the demo",
+    notice: "Demo with invented sample data. No AI reads anything here, and your changes are lost when you reload.",
+    exit: "Leave the demo",
+  },
   upload: {
     title: "Upload an invoice",
     steps: ["Choose", "Check", "Send"],

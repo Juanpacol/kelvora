@@ -17,6 +17,8 @@ export interface Texts {
     button: string;
     logOut: string;
   };
+  /** The public demo, without a login. */
+  demo: { open: string; notice: string; exit: string };
   upload: {
     steps: string[];
     title: string;

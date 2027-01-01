@@ -19,6 +19,11 @@ export const es: Texts = {
     button: "Iniciar sesión",
     logOut: "Cerrar sesión",
   },
+  demo: {
+    open: "Probar la demo",
+    notice: "Demo con datos de ejemplo inventados. Aquí la IA no lee nada y tus cambios se pierden al recargar.",
+    exit: "Salir de la demo",
+  },
   upload: {
     title: "Subir una factura",
     steps: ["Elegir", "Revisar", "Enviar"],
