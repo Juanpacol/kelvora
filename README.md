@@ -48,6 +48,8 @@ You can also upload a PDF of your own and see it before you send it. With the sa
 
 Anyone can try the demo from the login page, without an account. It uses the sample data in the browser, so it calls neither AWS nor the model, and it has no upload.
 
+A page open to anyone says what Kelvora solves, how it was built, what was measured and what went wrong.
+
 The web app can also use the API in AWS, with the Cognito login. The full flow was checked there on 2026-12-29, from the upload to the flags, with a correction. The model read each of the eight sample invoices in less than 7 seconds.
 
 Run the API

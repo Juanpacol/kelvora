@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { fakeApi } from "./api/fake.ts";
 import { httpApi } from "./api/http.ts";
 import { App } from "./app.tsx";
+import { How } from "./how/how.tsx";
 import { Login } from "./login/login.tsx";
 import { createManager, createSession, type LoginSettings, logOut } from "./login/session.ts";
 import "./styles.css";
@@ -19,6 +20,9 @@ createRoot(document.getElementById("root")!).render(
 );
 
 function content() {
+  if (new URLSearchParams(location.search).has("how")) {
+    return <How />;
+  }
   // A link anyone can open: sample data in the browser, with no call to AWS or to the model.
   if (new URLSearchParams(location.search).has("demo")) {
     return <App api={fakeApi()} demo />;

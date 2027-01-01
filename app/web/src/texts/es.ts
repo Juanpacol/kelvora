@@ -19,6 +19,54 @@ export const es: Texts = {
     button: "Iniciar sesión",
     logOut: "Cerrar sesión",
   },
+  how: {
+    link: "Cómo se construyó",
+    back: "Volver",
+    title: "Cómo se construyó Kelvora",
+    problem:
+      "Una empresa puede pagar dos veces una factura, enviar dinero a una cuenta cambiada o no ver un monto raro. Kelvora avisa de estas tres señales antes de pagar. No promete detectar todo el fraude.",
+    sections: [
+      {
+        title: "Una factura, paso a paso",
+        items: [
+          ["Subir", "El PDF va a un almacenamiento privado y espera en una cola."],
+          ["Leer", "Un modelo lee el proveedor, el número, la fecha, el total y la cuenta."],
+          ["Revisar", "Reglas escritas en código la comparan con el historial del proveedor."],
+          ["Decidir", "Un analista la aprueba o la rechaza, y la decisión queda registrada."],
+        ],
+      },
+      {
+        title: "Cuatro decisiones",
+        items: [
+          ["El modelo solo lee", "El código levanta las alertas: cada una tiene un motivo y un texto oculto no cambia las reglas."],
+          ["Decide una persona", "Un pago equivocado cuesta más que una revisión corta."],
+          ["Medir antes de confiar", "Facturas de prueba, escaneos, fotos y un modelo local mostraron dónde falla la lectura."],
+          ["Primero piezas falsas", "La app se pudo usar antes de tener AWS. Los servicios reales llegaron después, con las mismas interfaces."],
+        ],
+      },
+      {
+        title: "Lo que se midió",
+        intro: "Con facturas colombianas inventadas, y casos y reglas escritos por nosotros. No dice cuánto fraude real detectaría.",
+        items: [
+          ["50 de 50", "Archivos con un fraude simulado levantaron la alerta esperada, también escaneos y fotos."],
+          ["3 falsas alarmas", "Todas por una cuenta mal leída en una foto de celular."],
+          ["0 de 5", "Fraudes fuera de las tres reglas detectados, como la primera factura de un proveedor falso."],
+          ["480 de 497", "Campos bien leídos por un modelo en un portátil, frente a 491 del modelo en uso. Medido con un conjunto anterior."],
+        ],
+      },
+      {
+        title: "Lo que salió mal",
+        items: [
+          ["Páginas más nítidas", "El modelo local leyó mucho mejor, pero tres campos que estaban bien quedaron mal."],
+          ["Montos en pesos", "Los totales sin centavos no se marcaban en el PDF. Lo encontró una prueba con 81 facturas."],
+          ["La demo", "Mostrar los PDF de ejemplo obligó a permitir que la app enmarque sus propias páginas."],
+        ],
+      },
+    ],
+    diagram: { title: "En AWS", alt: "Diagrama de los servicios de Kelvora en AWS" },
+    code: "Ver el código",
+    numbers: "Ver todos los resultados",
+  },
   demo: {
     open: "Probar la demo",
     notice: "Demo con datos de ejemplo inventados. Aquí la IA no lee nada y tus cambios se pierden al recargar.",

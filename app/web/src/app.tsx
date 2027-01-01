@@ -26,7 +26,7 @@ export function App({ api, onLogOut, demo = false }: { api: Api; onLogOut?: () =
       <main>
         {demo && (
           <p className="demo-notice" role="note">
-            {texts.demo.notice} <a href="/">{texts.demo.exit}</a>
+            {texts.demo.notice} <a href="?how">{texts.how.link}</a> · <a href="/">{texts.demo.exit}</a>
           </p>
         )}
         {openInvoice ? (

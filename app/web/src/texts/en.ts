@@ -19,6 +19,54 @@ export const en: Texts = {
     button: "Log in",
     logOut: "Log out",
   },
+  how: {
+    link: "How it was built",
+    back: "Back",
+    title: "How Kelvora was built",
+    problem:
+      "A company can pay an invoice twice, send money to a changed bank account or miss an unusual amount. Kelvora warns about these three signs before the payment. It does not promise to catch all fraud.",
+    sections: [
+      {
+        title: "One invoice, step by step",
+        items: [
+          ["Upload", "The PDF goes to private storage and waits in a queue."],
+          ["Read", "A model reads the supplier, number, date, total and bank account."],
+          ["Check", "Rules written as code compare it with the history of the supplier."],
+          ["Decide", "An analyst approves or rejects it, and the decision is recorded."],
+        ],
+      },
+      {
+        title: "Four decisions",
+        items: [
+          ["The model only reads", "Code raises the flags, so each one has a reason and hidden text cannot change the rules."],
+          ["A person decides", "A wrong payment costs more than a short review."],
+          ["Measure before trusting", "Test invoices, scans, photos and a local model showed where the reading fails."],
+          ["Fake parts first", "The app could be used before AWS existed. The real services came after, behind the same interfaces."],
+        ],
+      },
+      {
+        title: "What was measured",
+        intro: "On invented Colombian invoices, with cases and rules written by us. It does not show how much real fraud it would catch.",
+        items: [
+          ["50 of 50", "Files with a simulated fraud raised the expected flag, including scans and photos."],
+          ["3 false flags", "All from a bank account misread in a phone photo."],
+          ["0 of 5", "Frauds outside the three rules were detected, such as the first invoice of a false supplier."],
+          ["480 of 497", "Fields read right by a model on a laptop, against 491 by the model in use. Measured on an earlier set."],
+        ],
+      },
+      {
+        title: "What went wrong",
+        items: [
+          ["Sharper pages", "The local model read much better, but three fields that were right became wrong."],
+          ["Amounts in pesos", "Totals without cents were not marked on the PDF. A test over 81 invoices found it."],
+          ["The demo", "Showing the sample PDFs meant letting the app frame its own pages."],
+        ],
+      },
+    ],
+    diagram: { title: "On AWS", alt: "Diagram of the services of Kelvora on AWS" },
+    code: "See the code",
+    numbers: "See all the results",
+  },
   demo: {
     open: "Try the demo",
     notice: "Demo with invented sample data. No AI reads anything here, and your changes are lost when you reload.",

@@ -49,9 +49,10 @@ function Gate({ children }: { children: ReactNode }) {
             <button type="button" className="main" onClick={logIn}>
               {texts.login.button}
             </button>
-            <a className="demo-link" href="?demo">
-              {texts.demo.open}
-            </a>
+            <p className="public-links">
+              <a href="?demo">{texts.demo.open}</a>
+              <a href="?how">{texts.how.link}</a>
+            </p>
             <small>{texts.about.purpose}</small>
           </section>
         )}

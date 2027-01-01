@@ -17,6 +17,17 @@ export interface Texts {
     button: string;
     logOut: string;
   };
+  /** The public page about what the app solves and how it was built. */
+  how: {
+    link: string;
+    back: string;
+    title: string;
+    problem: string;
+    sections: { title: string; intro?: string; items: [string, string][] }[];
+    diagram: { title: string; alt: string };
+    code: string;
+    numbers: string;
+  };
   /** The public demo, without a login. */
   demo: { open: string; notice: string; exit: string };
   upload: {
