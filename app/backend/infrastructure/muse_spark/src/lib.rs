@@ -182,4 +182,6 @@ fn unavailable(reason: &str) -> AppError {
 }
 
 #[cfg(test)]
+mod bench;
+#[cfg(test)]
 mod tests;

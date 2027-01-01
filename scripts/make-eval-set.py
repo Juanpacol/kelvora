@@ -48,20 +48,25 @@ def poor(page, seed):
 # The name of each copy, how it is changed and how many dots per inch it has.
 VARIANTS = {"scan": (scan, 150), "photo": (photo, 150), "poor": (poor, 65)}
 
-target = FIXTURES / "evals"
-target.mkdir(exist_ok=True)
-made = 0
-for expected in sorted(FIXTURES.glob("*.json")):
-    if "data" not in json.loads(expected.read_text()):
-        continue
-    for name, (change, dpi) in VARIANTS.items():
-        images = [change(page, number) for number, page in enumerate(pages(expected.with_suffix(".pdf"), dpi))]
-        images[0].save(
-            target / f"{expected.stem}.{name}.pdf",
-            save_all=True,
-            append_images=images[1:],
-            resolution=dpi,
-            quality=45,
-        )
-        made += 1
-print(f"Made {made} files in {target}")
+def main():
+    target = FIXTURES / "evals"
+    target.mkdir(exist_ok=True)
+    made = 0
+    for expected in sorted(FIXTURES.glob("*.json")):
+        if "data" not in json.loads(expected.read_text()):
+            continue
+        for name, (change, dpi) in VARIANTS.items():
+            images = [change(page, number) for number, page in enumerate(pages(expected.with_suffix(".pdf"), dpi))]
+            images[0].save(
+                target / f"{expected.stem}.{name}.pdf",
+                save_all=True,
+                append_images=images[1:],
+                resolution=dpi,
+                quality=45,
+            )
+            made += 1
+    print(f"Made {made} files in {target}")
+
+
+if __name__ == "__main__":
+    main()

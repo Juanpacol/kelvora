@@ -9,3 +9,4 @@ app/backend/target/
 app/web/dist/
 app/web/.env.aws
 fixtures/evals/
+fixtures/bench/

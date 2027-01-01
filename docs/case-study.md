@@ -36,6 +36,8 @@ Four harder invoices gave 27 of 28 fields. The reader left out the routing numbe
 
 A local model got 480 of 497 fields on all these files, against 491 with Muse Spark, and most files took more than 30 seconds. It ran on a laptop, so nothing left the machine.
 
+A test bench then checked the flags on invented Colombian invoices. The 30 simulated frauds raised their flags, also as scans and photos. Phone photos caused three false flags, and five frauds outside the three rules went unseen.
+
 The check in AWS
 
 The full flow ran on the deployed app. The three rules raised their flags, a file that is not an invoice was marked as failed, and a correction ran the rules again.
