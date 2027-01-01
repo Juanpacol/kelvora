@@ -8,7 +8,11 @@ The case study says what problem it solves, what was measured and what it cannot
 
 https://github.com/Juanpacol/kelvora/blob/main/docs/case-study.md
 
-Two screenshots with sample data show the list of invoices and a change of bank account.
+The architecture page has a diagram of AWS and the layers of the code.
+
+https://github.com/Juanpacol/kelvora/blob/main/docs/architecture.md
+
+Two screenshots with sample data show the list of invoices and a change of bank account marked on the PDF.
 
 https://github.com/Juanpacol/kelvora/blob/main/docs/screenshots/invoice-list.png
 
@@ -115,4 +119,6 @@ The business rules do not know about AWS, the database or the model. That is why
 
 Read more
 
-CLAUDE.md has the architecture and the rules of the project. docs/decisions.md explains the main choices and what we gave up. docs/plan/README.md has the work plan. docs/aws-teardown.md explains how to delete everything from AWS. app/backend/contracts/openapi.json describes the API.
+docs/architecture.md shows how it is built. CLAUDE.md has the rules of the project.
+
+docs/decisions.md explains the main choices and what we gave up. docs/plan/README.md has the work plan. docs/aws-teardown.md explains how to delete everything from AWS. app/backend/contracts/openapi.json describes the API.

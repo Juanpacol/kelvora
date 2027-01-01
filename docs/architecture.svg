@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16294a"/></marker></defs>
+<rect width="1200" height="720" fill="#ffffff"/>
+<text x="40" y="46" font-size="24" font-weight="700" fill="#1d1d1f">Kelvora on AWS</text>
+<rect x="40" y="210" width="210" height="70" rx="14" fill="#16294a" stroke="#dddde3"/>
+<text x="145" y="241" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Browser</text>
+<text x="145" y="262" text-anchor="middle" font-size="13" fill="#d5dcea">analyst</text>
+<rect x="40" y="80" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="145" y="111" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Amplify</text>
+<text x="145" y="132" text-anchor="middle" font-size="13" fill="#515154">web app</text>
+<rect x="340" y="80" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="445" y="111" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Cognito</text>
+<text x="445" y="132" text-anchor="middle" font-size="13" fill="#515154">login and token</text>
+<rect x="340" y="210" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="445" y="241" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">API Gateway</text>
+<text x="445" y="262" text-anchor="middle" font-size="13" fill="#515154">checks the token</text>
+<rect x="660" y="210" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="765" y="241" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Lambda API</text>
+<text x="765" y="262" text-anchor="middle" font-size="13" fill="#515154">use cases</text>
+<rect x="950" y="325" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="1055" y="356" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Aurora DSQL</text>
+<text x="1055" y="377" text-anchor="middle" font-size="13" fill="#515154">invoices and decisions</text>
+<rect x="340" y="440" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="445" y="471" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">S3</text>
+<text x="445" y="492" text-anchor="middle" font-size="13" fill="#515154">PDF files</text>
+<rect x="660" y="440" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="765" y="471" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">SQS</text>
+<text x="765" y="492" text-anchor="middle" font-size="13" fill="#515154">pending invoices</text>
+<rect x="950" y="440" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="1055" y="471" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Lambda worker</text>
+<text x="1055" y="492" text-anchor="middle" font-size="13" fill="#515154">reads and applies rules</text>
+<rect x="950" y="590" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="1055" y="621" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">Muse Spark</text>
+<text x="1055" y="642" text-anchor="middle" font-size="13" fill="#515154">outside AWS</text>
+<rect x="660" y="590" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="765" y="621" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">SQS</text>
+<text x="765" y="642" text-anchor="middle" font-size="13" fill="#515154">failed invoices</text>
+<rect x="340" y="590" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="445" y="621" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">CloudWatch and SNS</text>
+<text x="445" y="642" text-anchor="middle" font-size="13" fill="#515154">alarm by email</text>
+<rect x="950" y="80" width="210" height="70" rx="14" fill="#f5f5f7" stroke="#dddde3"/>
+<text x="1055" y="111" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1d1f">SSM</text>
+<text x="1055" y="132" text-anchor="middle" font-size="13" fill="#515154">model key</text>
+<polyline points="100,210 100,152" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="110" y="172" text-anchor="start" font-size="12.5" fill="#515154">loads the app</text>
+<polyline points="220,210 220,185 445,185 445,152" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="332" y="177" text-anchor="middle" font-size="12.5" fill="#515154">logs in</text>
+<polyline points="250,245 338,245" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="294" y="237" text-anchor="middle" font-size="12.5" fill="#515154">calls</text>
+<polyline points="550,245 658,245" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="870,245 1055,245 1055,323" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="962" y="237" text-anchor="middle" font-size="12.5" fill="#515154">saves</text>
+<polyline points="145,280 145,475 338,475" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="155" y="444" text-anchor="start" font-size="12.5" fill="#515154">sends and shows the PDF</text>
+<text x="155" y="462" font-size="12.5" fill="#515154">with a signed link</text>
+<polyline points="550,475 658,475" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="604" y="467" text-anchor="middle" font-size="12.5" fill="#515154">new file</text>
+<polyline points="870,475 948,475" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="1055,440 1055,397" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1065" y="423" text-anchor="start" font-size="12.5" fill="#515154">saves</text>
+<polyline points="1055,510 1055,588" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1065" y="554" text-anchor="start" font-size="12.5" fill="#515154">reads the invoice</text>
+<polyline points="1160,475 1180,475 1180,115 1162,115" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="765,510 765,588" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="775" y="554" text-anchor="start" font-size="12.5" fill="#515154">after 3 tries</text>
+<polyline points="660,625 552,625" fill="none" stroke="#16294a" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="40" y="694" font-size="13" fill="#515154">Everything is defined with AWS CDK and deployed by GitHub Actions on each merge to main.</text></svg>
