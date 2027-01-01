@@ -7,8 +7,9 @@ import { useOpenInvoice } from "./route.ts";
 import { useLanguage } from "./texts/language.tsx";
 import { Upload } from "./upload/upload.tsx";
 
-/** Without `onLogOut` there is no login. */
-export function App({ api, onLogOut }: { api: Api; onLogOut?: () => void }) {
+/** Without `onLogOut` there is no login. The demo has no upload, because nothing would read the file. */
+export function App({ api, onLogOut, demo = false }: { api: Api; onLogOut?: () => void; demo?: boolean }) {
+  const { texts } = useLanguage();
   const openInvoice = useOpenInvoice();
   const [uploads, setUploads] = useState(0);
   // It lives here, so the filter is the same after reviewing an invoice.
@@ -23,12 +24,17 @@ export function App({ api, onLogOut }: { api: Api; onLogOut?: () => void }) {
     <>
       <Header onLogOut={onLogOut} />
       <main>
+        {demo && (
+          <p className="demo-notice" role="note">
+            {texts.demo.notice} <a href="/">{texts.demo.exit}</a>
+          </p>
+        )}
         {openInvoice ? (
           <Review key={openInvoice} api={api} id={openInvoice} />
         ) : (
           <>
             <About />
-            <Upload api={api} onUploaded={showUploaded} />
+            {!demo && <Upload api={api} onUploaded={showUploaded} />}
             {/* The key loads the list again after an upload. */}
             <InvoiceList key={uploads} api={api} view={view} onView={setView} />
           </>

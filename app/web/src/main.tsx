@@ -19,6 +19,10 @@ createRoot(document.getElementById("root")!).render(
 );
 
 function content() {
+  // A link anyone can open: sample data in the browser, with no call to AWS or to the model.
+  if (new URLSearchParams(location.search).has("demo")) {
+    return <App api={fakeApi()} demo />;
+  }
   const url = env.VITE_API_URL;
   if (!url) {
     return <App api={fakeApi()} />;

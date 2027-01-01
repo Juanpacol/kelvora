@@ -43,6 +43,7 @@ test("without a login the app is hidden, and the button opens Cognito in the lan
   const redirect = vi.spyOn(manager, "signinRedirect").mockResolvedValue();
   await userEvent.click(await screen.findByRole("button", { name: "Iniciar sesión" }));
   expect(screen.queryByText("Private")).toBeNull();
+  expect(screen.getByRole("link", { name: "Probar la demo" }).getAttribute("href")).toBe("?demo");
   expect(redirect).toHaveBeenCalledWith({ state: "#/invoices/1", extraQueryParams: { lang: "es" } });
 });
 

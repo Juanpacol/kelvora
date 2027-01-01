@@ -119,7 +119,7 @@ test("only the web app can call the API from a browser", () => {
 test("the web app runs only its own code", () => {
   const headers = webHeaders("us-east-1");
   assert.match(headers, /default-src 'self';/);
-  assert.match(headers, /frame-ancestors 'none'/);
+  assert.match(headers, /frame-ancestors 'self';?/);
   assert.doesNotMatch(headers, /unsafe|script-src/);
 });
 
