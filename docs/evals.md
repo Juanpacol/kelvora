@@ -71,9 +71,31 @@ Most lost digits were reading problems, fixed by the sharper images. What is lef
 
 Sharper images also broke three fields of InvoiceBenchmark that were right before: a total, a currency and a bank account. A change has to be measured on all the files, not only on those that failed.
 
+Fraud test bench
+
+Does the right flag come up? It was measured on 2026-12-31 with muse-spark-1.3 on invented Colombian invoices in pesos, with six designs. The model read each PDF and the rules of the app checked it against five approved invoices of the supplier.
+
+There are 30 simulated frauds and 30 honest invoices that look like fraud. Twenty of them were also read as a scan and as a phone photo, so there are 100 files.
+
+The frauds: all 50 files raised the expected flag, 30 of 30 originals, 10 of 10 scans and 10 of 10 photos. Two of the photos also raised a bank account flag that should not be there.
+
+The honest invoices: 49 of 50 files raised nothing. One photo raised a bank account flag.
+
+All three false flags come from an account number misread in a phone photo. The originals and the scans gave no wrong flag. In another photo a tax ID was misread and the flags were still right.
+
+Five more frauds were made to show what the rules cannot see, and none was detected. They are a look-alike supplier with another tax ID, the first invoice of an unknown supplier and a total just below three times the median.
+
+The other two are a paid invoice sent again with a new number and date, and one with a zero added to its number and a slightly different total.
+
+A third of the cases were kept apart to check any later change of the prompt. Nothing was tuned for this run.
+
+These results show that the flow works on invoices like these. They do not show how much real fraud it would catch: we wrote both the cases and the rules, and the invoices are clean and invented.
+
+With 30 frauds all detected, the real miss rate on similar cases could still be around 10 percent.
+
 Run it again
 
-The script needs Python with Pillow, and pdftoppm from poppler. The last command calls the real API and needs MUSE_SPARK_API_KEY.
+The scripts need Python with Pillow, and pdftoppm from poppler. The tests call the real API and need MUSE_SPARK_API_KEY.
 
 ```
 python3 scripts/make-eval-set.py
@@ -85,4 +107,12 @@ To measure a local model, start Ollama, download it and add its name. No API key
 
 ```
 OLLAMA_MODEL=qwen3.5:9b cargo test -p kelvora-muse-spark evaluation_report -- --ignored --nocapture
+```
+
+The fraud test bench also needs Google Chrome. It keeps each reading in fixtures/bench, so running it again after a change of a rule does not call the model.
+
+```
+python3 scripts/make-fraud-bench.py
+cd app/backend
+cargo test -p kelvora-muse-spark fraud_bench -- --ignored --nocapture
 ```
