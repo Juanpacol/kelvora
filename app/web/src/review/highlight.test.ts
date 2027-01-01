@@ -10,7 +10,7 @@ test("an account is found with other spaces and split in two pieces", () => {
 });
 
 test("an amount is found in any format, and columns are not joined", () => {
-  const total: Target = { kind: "total", value: "123456", decimals: 2 };
+  const total: Target = { kind: "total", value: "123456" };
   expect(kinds([piece("Total 1.234,56 €")], total)).toHaveLength(1);
   expect(kinds([piece("$1,234.56")], total)).toHaveLength(1);
   expect(kinds([piece("1", 0), piece("234,56", 9)], total)).toEqual([]);
@@ -25,4 +25,32 @@ test("a date is found as day first or month first", () => {
 
 test("a page without text gives nothing", () => {
   expect(find([], [{ kind: "number", value: "P-1" }])).toEqual([]);
+});
+
+test("an amount without cents is found when the thousands are separated", () => {
+  const total: Target = { kind: "total", value: "119000000" };
+  expect(kinds([piece("TOTAL (COP) $ 1.190.000")], total)).toHaveLength(1);
+  expect(kinds([piece("Ref 1190000")], total)).toEqual([]);
+  expect(kinds([piece("$ 1.190.000,50")], total)).toEqual([]);
+});
+
+test("a date written with words is found", () => {
+  const date: Target = { kind: "date", value: "2026-03-07" };
+  for (const text of ["7 March 2026", "March 7, 2026", "7 de marzo de 2026", "07-mar-2026", "7/3/2026"]) {
+    expect(kinds([piece(text)], date), text).toHaveLength(1);
+  }
+  expect(kinds([piece("17 March 2026")], date)).toEqual([]);
+});
+
+test("a number written with other punctuation is found, and a longer one is not", () => {
+  expect(kinds([piece("N.º FV 0012")], { kind: "number", value: "FV-0012" })).toHaveLength(1);
+  expect(kinds([piece("Account 482-915637-21")], { kind: "account", value: "48291563721" })).toHaveLength(1);
+  expect(kinds([piece("Tel 77810")], { kind: "number", value: "7781" })).toEqual([]);
+});
+
+test("an account on two lines, or written in two parts, is marked in both places", () => {
+  const wrapped = [piece("ES00 0000 0000 0000", 5, 0), piece("0000 2222", 5, 1.2)];
+  expect(kinds(wrapped, { kind: "account", value: "ES00 0000 0000 0000 0000 2222" })).toHaveLength(2);
+  const parts = [piece("routing 021948573, account 6630281947")];
+  expect(kinds(parts, { kind: "account", value: "021948573 6630281947" })).toHaveLength(2);
 });
