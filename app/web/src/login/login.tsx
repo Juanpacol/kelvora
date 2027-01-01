@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import type { User, UserManager } from "oidc-client-ts";
 import { type ReactNode, useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "react-oidc-context";
@@ -40,14 +41,15 @@ function Gate({ children }: { children: ReactNode }) {
           <Loading />
         ) : (
           <section className="card login">
-            <p className="purpose">
-              <strong>{texts.about.title}</strong> {texts.about.purpose}
-            </p>
+            <span className="seal">
+              <ShieldCheck size={36} strokeWidth={1.5} aria-hidden />
+            </span>
             <h2>{texts.login.title}</h2>
             {error ? <p role="alert">{texts.login.failed}</p> : <p>{wasIn ? texts.login.ended : texts.login.intro}</p>}
             <button type="button" className="main" onClick={logIn}>
               {texts.login.button}
             </button>
+            <small>{texts.about.purpose}</small>
           </section>
         )}
       </main>

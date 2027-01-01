@@ -57,6 +57,11 @@ export const es: Texts = {
     noneWithStatus: "No hay facturas con este estado.",
   },
   review: {
+    openPdf: "Abrir el PDF",
+    marked: "Marcado en el PDF:",
+    notMarked: "Nada que marcar: el PDF no tiene texto con estos valores.",
+    markFailed: "No se pudo marcar el PDF.",
+    mark: { account: "cuenta bancaria", number: "número de factura", total: "total", date: "fecha" },
     title: "Revisar factura",
     back: "Volver a la lista",
     alreadyDecided: "Esta factura ya tenía una decisión. Lo que enviaste no se guardó.",

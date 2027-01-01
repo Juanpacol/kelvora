@@ -1,17 +1,12 @@
 import { Moon, Sun } from "lucide-react";
-import { useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useLanguage } from "./texts/language.tsx";
 
 const SAVED = "kelvora-theme";
-// The browser of the tests does not have matchMedia.
-const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)");
-
-/** Follows the system until the person chooses a theme. */
+/** White, unless the person chooses dark. */
 export function ThemeSwitch() {
   const { texts } = useLanguage();
-  const [saved, setSaved] = useState(() => localStorage.getItem(SAVED));
-  const system = useSyncExternalStore(subscribe, () => (systemDark?.matches ? "dark" : "light"));
-  const theme = saved === "dark" || saved === "light" ? saved : system;
+  const [theme, setTheme] = useState(() => (localStorage.getItem(SAVED) === "dark" ? "dark" : "light"));
   const other = theme === "dark" ? "light" : "dark";
   const Icon = other === "dark" ? Moon : Sun;
 
@@ -22,7 +17,7 @@ export function ThemeSwitch() {
 
   function choose() {
     localStorage.setItem(SAVED, other);
-    setSaved(other);
+    setTheme(other);
   }
 
   return (
@@ -30,9 +25,4 @@ export function ThemeSwitch() {
       <Icon size={18} strokeWidth={1.5} aria-hidden />
     </button>
   );
-}
-
-function subscribe(onChange: () => void) {
-  systemDark?.addEventListener("change", onChange);
-  return () => systemDark?.removeEventListener("change", onChange);
 }

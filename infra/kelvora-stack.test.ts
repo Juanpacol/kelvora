@@ -35,10 +35,10 @@ test("the invoice bucket is private", () => {
   });
 });
 
-test("browsers can only upload with PUT from the web app", () => {
+test("browsers can only upload and read PDFs from the web app", () => {
   template.hasResourceProperties("AWS::S3::Bucket", {
     CorsConfiguration: {
-      CorsRules: [{ AllowedMethods: ["PUT"], AllowedOrigins: ["http://localhost:5173", webUrl()] }],
+      CorsRules: [{ AllowedMethods: ["PUT", "GET"], AllowedOrigins: ["http://localhost:5173", webUrl()] }],
     },
   });
 });
