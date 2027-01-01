@@ -1,3 +1,6 @@
+import approvedPdf from "../../../../fixtures/demo-1.pdf?url";
+import newAccountPdf from "../../../../fixtures/demo-7.pdf?url";
+import unusualPdf from "../../../../fixtures/demo-8.pdf?url";
 import type { InvoiceData, InvoiceDetail } from "./api.ts";
 
 const OLD_ACCOUNT = "ES00 0000 0000 0000 0000 1111";
@@ -7,6 +10,7 @@ const HOUR = 60 * 60 * 1000;
 /** Invented invoices that cover every status and every flag. */
 export function sampleInvoices(): InvoiceDetail[] {
   const approved = sample(1, 200, {
+    pdf_url: approvedPdf,
     status: "approved",
     data: office("P-2026-001", 24_200),
     decision: { outcome: "approved", analyst: "ana", note: "Checked by phone", decided_at: hoursAgo(190) },
@@ -17,11 +21,13 @@ export function sampleInvoices(): InvoiceDetail[] {
     flags: [{ type: "duplicate", matching_invoice_id: approved.id, reason: "same_number" }],
   });
   const newAccount = sample(3, 30, {
+    pdf_url: newAccountPdf,
     status: "in_review",
     data: { ...office("P-2026-006", 26_015), bank_account: NEW_ACCOUNT },
     flags: [{ type: "bank_account_change", previous_account: OLD_ACCOUNT }],
   });
   const unusual = sample(4, 26, {
+    pdf_url: unusualPdf,
     status: "in_review",
     data: office("P-2026-007", 123_456),
     flags: [{ type: "unusual_amount", median: { minor_units: 24_805, currency: "EUR" } }],

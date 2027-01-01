@@ -57,6 +57,11 @@ export const en: Texts = {
     noneWithStatus: "No invoices have this status.",
   },
   review: {
+    openPdf: "Open the PDF",
+    marked: "Marked on the PDF:",
+    notMarked: "Nothing to mark: the PDF has no text with these values.",
+    markFailed: "The PDF could not be marked.",
+    mark: { account: "bank account", number: "invoice number", total: "total", date: "date" },
     title: "Review invoice",
     back: "Back to the list",
     alreadyDecided: "This invoice was already decided. What you sent was not saved.",

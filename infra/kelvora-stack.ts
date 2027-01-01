@@ -99,7 +99,8 @@ export class KelvoraStack extends Stack {
     const invoices = new Bucket(this, "Invoices", {
       blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
       enforceSSL: true,
-      cors: [{ allowedMethods: [HttpMethods.PUT], allowedOrigins: webOrigins, allowedHeaders: ["content-type"] }],
+      // GET, so the web app can draw the PDF and mark it.
+      cors: [{ allowedMethods: [HttpMethods.PUT, HttpMethods.GET], allowedOrigins: webOrigins, allowedHeaders: ["content-type"] }],
     });
 
     const failed = new Queue(this, "FailedInvoices", { retentionPeriod: Duration.days(14) });

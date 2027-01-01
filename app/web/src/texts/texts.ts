@@ -1,3 +1,4 @@
+import type { Kind } from "../review/highlight.ts";
 import type { DuplicateReason, ErrorCode, FailureReason, Flag, InvoiceData, InvoiceStatus, Outcome } from "../api/api.ts";
 
 /** Every text of the app. A language that misses one does not compile. */
@@ -49,6 +50,11 @@ export interface Texts {
     noneWithStatus: string;
   };
   review: {
+    openPdf: string;
+    marked: string;
+    notMarked: string;
+    markFailed: string;
+    mark: Record<Kind, string>;
     title: string;
     back: string;
     alreadyDecided: string;

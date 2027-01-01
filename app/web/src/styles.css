@@ -1,13 +1,13 @@
 :root {
-  --bg-canvas: light-dark(#faf8f3, #121316);
-  --bg-surface: light-dark(#f1ede4, #1a1c21);
-  --bg-surface-elevated: light-dark(#fffdf9, #24272e);
-  --bg-subtle: light-dark(#eae5da, #22252b);
-  --border-default: light-dark(#ddd6c7, #343841);
-  --border-subtle: light-dark(#e6e0d3, #2b2e36);
-  --text-primary: light-dark(#1d1b18, #f3f0e9);
-  --text-secondary: light-dark(#55514a, #c9c4b8);
-  --text-muted: light-dark(#6b665c, #a29d91);
+  --bg-canvas: light-dark(#ffffff, #121316);
+  --bg-surface: light-dark(#f5f5f7, #1a1c21);
+  --bg-surface-elevated: light-dark(#ffffff, #24272e);
+  --bg-subtle: light-dark(#ececf0, #22252b);
+  --border-default: light-dark(#dddde3, #343841);
+  --border-subtle: light-dark(#e8e8ed, #2b2e36);
+  --text-primary: light-dark(#1d1d1f, #f3f0e9);
+  --text-secondary: light-dark(#515154, #c9c4b8);
+  --text-muted: light-dark(#6e6e73, #a29d91);
   --text-on-brand: #ffffff;
   --text-link: light-dark(#1f3c70, #9db7ee);
   --brand-primary: light-dark(#16294a, #3d5a96);
@@ -1272,7 +1272,7 @@ label.check {
   font: inherit;
 }
 
-/* The corporate palette with the soft shapes and movement of the portfolio. */
+/* White with navy, and the soft shapes and movement of the portfolio. */
 .filter span b {
   margin-left: 0.25rem;
   opacity: 0.7;
@@ -1472,5 +1472,91 @@ button:active:enabled,
   .review > .empty,
   .reasons li {
     animation: none;
+  }
+}
+
+/* One calm column: a mark, what the app does and one button. */
+.login {
+  max-width: 26rem;
+  margin: 3rem auto;
+  padding: 0;
+  text-align: center;
+  background: none;
+  animation: appear 0.6s var(--ease) backwards;
+}
+
+.login .seal {
+  display: inline-grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.25rem;
+  color: var(--text-on-brand);
+  background: var(--brand-primary);
+  place-items: center;
+}
+
+.login h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+}
+
+.login p {
+  color: var(--text-muted);
+  font-size: 1.0625rem;
+  text-wrap: balance;
+}
+
+.login .main {
+  width: 100%;
+  min-height: 3.25rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 1rem;
+}
+
+.login small {
+  display: block;
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+/* The pages of a flagged invoice, with its marks. */
+.pdf iframe {
+  height: 80vh;
+}
+
+.pdf-note {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+}
+
+.pages > div {
+  position: relative;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.pages canvas {
+  display: block;
+  width: 100%;
+}
+
+.pages span {
+  position: absolute;
+  border-radius: 0.2rem;
+  background: rgb(255 196 0 / 0.4);
+  box-shadow: 0 0 0 2px #b26a00;
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 64rem) {
+  .review > .pdf {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
   }
 }

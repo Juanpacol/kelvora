@@ -1,4 +1,4 @@
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { type Api, ApiError, type ErrorCode, type InvoiceData, type InvoiceDetail } from "../api/api.ts";
 import { ErrorMessage } from "../error-message.tsx";
@@ -10,7 +10,9 @@ import { CorrectionForm } from "./correction-form.tsx";
 import { DecisionForm } from "./decision-form.tsx";
 import { Evidence } from "./evidence.tsx";
 import { Changes, Fields } from "./fields.tsx";
+import { targets } from "./highlight.ts";
 import { History } from "./history.tsx";
+import { Pdf } from "./pdf.tsx";
 import { Queue } from "./queue.tsx";
 import { FlagReason } from "./flag-reason.tsx";
 import type { FormProps, OutdatedCode } from "./send.ts";
@@ -158,22 +160,7 @@ function Invoice({ api, invoice, onChange }: InvoiceProps) {
         )}
         <History invoice={invoice} />
       </div>
-      {status !== "pending" && <Pdf url={invoice.pdf_url} />}
+      {status !== "pending" && <Pdf url={invoice.pdf_url} targets={data ? targets(flags, data) : []} />}
     </div>
-  );
-}
-
-/** Keeps the first link, because a new one would load the same PDF again. */
-function Pdf({ url }: { url?: string | null }) {
-  const { texts } = useLanguage();
-  const [first] = useState(url);
-  // Hides the page thumbnails, so the page is larger.
-  return first ? (
-    <iframe src={`${first}#navpanes=0&view=FitH`} title={texts.review.pdf} />
-  ) : (
-    <p className="empty">
-      <FileText size={20} strokeWidth={1.5} aria-hidden />
-      {texts.review.noPdf}
-    </p>
   );
 }
