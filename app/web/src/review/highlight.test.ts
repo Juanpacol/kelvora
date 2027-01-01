@@ -54,3 +54,29 @@ test("an account on two lines, or written in two parts, is marked in both places
   const parts = [piece("routing 021948573, account 6630281947")];
   expect(kinds(parts, { kind: "account", value: "021948573 6630281947" })).toHaveLength(2);
 });
+
+test("a date with the day written in words is found, and only that day", () => {
+  const date: Target = { kind: "date", value: "2026-06-11" };
+  for (const text of ["Issued the eleventh of June 2026", "June eleventh, 2026", "once de junio de 2026"]) {
+    expect(kinds([piece(text)], date), text).toHaveLength(1);
+  }
+  const first: Target = { kind: "date", value: "2026-06-01" };
+  expect(kinds([piece("the twenty-first of June 2026")], first)).toEqual([]);
+  expect(kinds([piece("treinta y uno de junio de 2026")], first)).toEqual([]);
+});
+
+test("a whole amount without separators is found only next to its currency", () => {
+  const total: Target = { kind: "total", value: "54000" };
+  for (const text of ["Total $ 540", "540 EUR", "COP 540"]) {
+    expect(kinds([piece(text)], total), text).toHaveLength(1);
+  }
+  expect(kinds([piece("Ref 540")], total)).toEqual([]);
+});
+
+test("another date of the page tells the day from the month", () => {
+  const date: Target = { kind: "date", value: "2026-03-05" };
+  const both = [piece("03/05/2026", 5, 0), piece("05/03/2026", 5, 3)];
+  expect(kinds(both, date)).toEqual([]);
+  expect(kinds([...both, piece("Due 03/25/2026", 5, 6)], date)).toMatchObject([{ top: 0 }]);
+  expect(kinds([...both, piece("Vence 25/03/2026", 5, 6)], date)).toMatchObject([{ top: 3 }]);
+});
